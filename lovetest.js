@@ -1,7 +1,8 @@
 (() => {
   "use strict";
 
-  // 앱 원본과 순서, 문구, 점수를 동일하게 유지합니다.
+  // 1~6번은 앱 원본과 순서, 문구, 점수를 동일하게 유지합니다.
+  // 7~8번은 웹 전용 표현 방식 문항입니다.
   const QUESTIONS = [
     {
       id: "q01",
@@ -68,10 +69,37 @@
         "새로 생긴 곳에 먼저 가 봐요"
       ],
       loveScores: [-2, -1, 1, 2]
+    },
+
+    // 웹 전용 7번 문항
+    {
+      id: "web_expression_01",
+      text: "연인이 유난히 힘든 하루를 보냈대요. 가장 먼저 하고 싶은 건?",
+      options: [
+        "많이 힘들었겠다며 따뜻한 말을 건네요",
+        "고생했다고 말하고 이야기를 들어 줘요",
+        "좋아하는 간식을 챙겨 줘요",
+        "푹 쉴 수 있게 밀린 일을 대신해 줘요"
+      ],
+      loveScores: [2, 1, -1, -2]
+    },
+
+    // 웹 전용 8번 문항
+    {
+      id: "web_expression_02",
+      text: "문득 연인이 참 좋다고 느껴져요. 내 마음을 어떻게 전할까요?",
+      options: [
+        "평소 갖고 싶다던 걸 기억해 뒀다가 챙겨 줘요",
+        "좋아하는 음식을 준비해 줘요",
+        "함께 있어서 좋다고 슬쩍 이야기해요",
+        "어떤 점이 좋은지 하나하나 말해 줘요"
+      ],
+      loveScores: [-2, -1, 1, 2]
     }
   ];
 
-  // 앱 원본의 유형 설명과 결과 카드용 문구입니다.
+  // 앱 원본 8유형입니다.
+  // 이름과 설명은 변경하지 않습니다.
   const TYPES = {
     "111": {
       name: "햇살 미어캣",
@@ -139,142 +167,223 @@
     }
   };
 
-  // 웹 전용 문구입니다. 별도 파일이나 서버 요청이 필요 없습니다.
-  const WEB = [
-    {
-      "code": "111",
-      "hook": "좋으면 일단 공유부터",
-      "share": "나는 햇살 미어캣! 재밌는 걸 보면 네 생각부터 나는 편이래. 너는 어떤 불빛이야?",
-      "matches": [
+  // 기존 3자리 공유 링크와 추천 유형에 사용하는 원본 문구입니다.
+  const WEB = {
+    "111": {
+      hook: "좋으면 일단 공유부터",
+      share: "나는 햇살 미어캣! 재밌는 걸 보면 네 생각부터 나는 편이래. 너는 어떤 불빛이야?",
+      matches: [
         {
-          "code": "121",
-          "reason": "새로운 곳을 함께 발견하고 소소한 순간을 나누기 좋아요."
+          code: "121",
+          reason: "새로운 곳을 함께 발견하고 소소한 순간을 나누기 좋아요."
         },
         {
-          "code": "112",
-          "reason": "작은 일도 자주 나누고 서운한 마음을 바로 풀기 편해요."
+          code: "112",
+          reason: "작은 일도 자주 나누고 서운한 마음을 바로 풀기 편해요."
         }
       ],
-      "cta": "재미있는 걸 발견하면 가장 먼저 내 생각이 나는 사람을 만나 보실래요?"
+      cta: "재미있는 걸 발견하면 가장 먼저 내 생각이 나는 사람을 만나 보실래요?"
     },
-    {
-      "code": "112",
-      "hook": "밥 먹었어가 내 고백",
-      "share": "나는 모닥불 참새! 별일 없는 하루도 같이 이야기하고 싶은 편이래. 너는?",
-      "matches": [
+    "112": {
+      hook: "밥 먹었어가 내 고백",
+      share: "나는 모닥불 참새! 별일 없는 하루도 같이 이야기하고 싶은 편이래. 너는?",
+      matches: [
         {
-          "code": "111",
-          "reason": "솔직한 표현과 자주 오가는 연락이 서로에게 반가울 수 있어요."
+          code: "111",
+          reason: "솔직한 표현과 자주 오가는 연락이 서로에게 반가울 수 있어요."
         },
         {
-          "code": "122",
-          "reason": "익숙한 곳에서 작은 일상을 함께 보내기 좋아요."
+          code: "122",
+          reason: "익숙한 곳에서 작은 일상을 함께 보내기 좋아요."
         }
       ],
-      "cta": "평범한 하루도 따뜻하게 만들어 주는 사람을 만나 보실래요?"
+      cta: "평범한 하루도 따뜻하게 만들어 주는 사람을 만나 보실래요?"
     },
-    {
-      "code": "121",
-      "hook": "사진은 바로, 진심은 천천히",
-      "share": "나는 노을 돌고래! 신나는 일은 바로 나누고 진심은 천천히 꺼내는 편이래.",
-      "matches": [
+    "121": {
+      hook: "사진은 바로, 진심은 천천히",
+      share: "나는 노을 돌고래! 신나는 일은 바로 나누고 진심은 천천히 꺼내는 편이래.",
+      matches: [
         {
-          "code": "111",
-          "reason": "새로운 데이트를 계획하고 서로의 하루를 나누기 좋아요."
+          code: "111",
+          reason: "새로운 데이트를 계획하고 서로의 하루를 나누기 좋아요."
         },
         {
-          "code": "221",
-          "reason": "새로운 경험을 즐기면서 생각할 시간도 존중할 수 있어요."
+          code: "221",
+          reason: "새로운 경험을 즐기면서 생각할 시간도 존중할 수 있어요."
         }
       ],
-      "cta": "함께 새로운 곳을 찾고 내 마음도 기다려 주는 사람을 만나 보실래요?"
+      cta: "함께 새로운 곳을 찾고 내 마음도 기다려 주는 사람을 만나 보실래요?"
     },
-    {
-      "code": "122",
-      "hook": "네 취향을 기억하는 마음",
-      "share": "나는 무드등 알파카! 좋아하는 사람의 작은 취향을 기억해 두는 편이래.",
-      "matches": [
+    "122": {
+      hook: "네 취향을 기억하는 마음",
+      share: "나는 무드등 알파카! 좋아하는 사람의 작은 취향을 기억해 두는 편이래.",
+      matches: [
         {
-          "code": "112",
-          "reason": "잔잔한 안부와 익숙한 데이트에서 편안함을 느낄 수 있어요."
+          code: "112",
+          reason: "잔잔한 안부와 익숙한 데이트에서 편안함을 느낄 수 있어요."
         },
         {
-          "code": "222",
-          "reason": "서로의 마음을 재촉하지 않고 조용히 쉬기 좋아요."
+          code: "222",
+          reason: "서로의 마음을 재촉하지 않고 조용히 쉬기 좋아요."
         }
       ],
-      "cta": "내가 무심코 한 말까지 기억해 주는 사람을 만나 보실래요?"
+      cta: "내가 무심코 한 말까지 기억해 주는 사람을 만나 보실래요?"
     },
-    {
-      "code": "211",
-      "hook": "각자 잘 살고 같이 신나게",
-      "share": "나는 등대 퍼핀! 각자의 하루를 보내고 만나서는 신나게 놀고 싶은 편이래.",
-      "matches": [
+    "211": {
+      hook: "각자 잘 살고 같이 신나게",
+      share: "나는 등대 퍼핀! 각자의 하루를 보내고 만나서는 신나게 놀고 싶은 편이래.",
+      matches: [
         {
-          "code": "212",
-          "reason": "각자의 생활을 존중하고 필요한 이야기를 솔직하게 나누기 좋아요."
+          code: "212",
+          reason: "각자의 생활을 존중하고 필요한 이야기를 솔직하게 나누기 좋아요."
         },
         {
-          "code": "221",
-          "reason": "혼자만의 시간도 즐기고 함께 새로운 곳을 발견하기 좋아요."
+          code: "221",
+          reason: "혼자만의 시간도 즐기고 함께 새로운 곳을 발견하기 좋아요."
         }
       ],
-      "cta": "내 일상을 존중하면서 함께 모험할 사람을 만나 보실래요?"
+      cta: "내 일상을 존중하면서 함께 모험할 사람을 만나 보실래요?"
     },
-    {
-      "code": "212",
-      "hook": "약속을 지키는 게 사랑",
-      "share": "나는 가로등 물총새! 말보다 꾸준히 약속을 지키는 쪽에 가까운 편이래.",
-      "matches": [
+    "212": {
+      hook: "약속을 지키는 게 사랑",
+      share: "나는 가로등 물총새! 말보다 꾸준히 약속을 지키는 쪽에 가까운 편이래.",
+      matches: [
         {
-          "code": "211",
-          "reason": "각자의 일정과 솔직한 대화를 편하게 받아들일 수 있어요."
+          code: "211",
+          reason: "각자의 일정과 솔직한 대화를 편하게 받아들일 수 있어요."
         },
         {
-          "code": "222",
-          "reason": "서로의 생활 리듬을 지키면서 익숙한 시간을 보내기 좋아요."
+          code: "222",
+          reason: "서로의 생활 리듬을 지키면서 익숙한 시간을 보내기 좋아요."
         }
       ],
-      "cta": "작은 약속도 소중하게 지켜 주는 사람을 만나 보실래요?"
+      cta: "작은 약속도 소중하게 지켜 주는 사람을 만나 보실래요?"
     },
-    {
-      "code": "221",
-      "hook": "천천히 가까워지는 설렘",
-      "share": "나는 별빛 거북이! 천천히 친해지면서 새로운 추억을 쌓는 편이래.",
-      "matches": [
+    "221": {
+      hook: "천천히 가까워지는 설렘",
+      share: "나는 별빛 거북이! 천천히 친해지면서 새로운 추억을 쌓는 편이래.",
+      matches: [
         {
-          "code": "121",
-          "reason": "새로운 경험과 마음을 정리할 시간 모두를 소중히 여길 수 있어요."
+          code: "121",
+          reason: "새로운 경험과 마음을 정리할 시간 모두를 소중히 여길 수 있어요."
         },
         {
-          "code": "211",
-          "reason": "각자의 시간을 보내고 만나서 새로운 이야기를 만들기 좋아요."
+          code: "211",
+          reason: "각자의 시간을 보내고 만나서 새로운 이야기를 만들기 좋아요."
         }
       ],
-      "cta": "서두르지 않고 나만의 속도로 가까워질 사람을 만나 보실래요?"
+      cta: "서두르지 않고 나만의 속도로 가까워질 사람을 만나 보실래요?"
     },
-    {
-      "code": "222",
-      "hook": "편한 침묵도 사랑이니까",
-      "share": "나는 달빛 고슴도치! 말없이 같이 있어도 편안한 연애를 좋아하는 편이래.",
-      "matches": [
+    "222": {
+      hook: "편한 침묵도 사랑이니까",
+      share: "나는 달빛 고슴도치! 말없이 같이 있어도 편안한 연애를 좋아하는 편이래.",
+      matches: [
         {
-          "code": "122",
-          "reason": "조용한 데이트와 차분한 대화가 편안하게 느껴질 수 있어요."
+          code: "122",
+          reason: "조용한 데이트와 차분한 대화가 편안하게 느껴질 수 있어요."
         },
         {
-          "code": "212",
-          "reason": "서로의 시간을 존중하며 꾸준한 관계를 만들어 가기 좋아요."
+          code: "212",
+          reason: "서로의 시간을 존중하며 꾸준한 관계를 만들어 가기 좋아요."
         }
       ],
-      "cta": "아무 말 없이 함께 있어도 마음이 놓이는 사람을 만나 보실래요?"
+      cta: "아무 말 없이 함께 있어도 마음이 놓이는 사람을 만나 보실래요?"
     }
-  ];
+  };
 
-  const WEB_BY_CODE = new Map(
-    WEB.map(item => [item.code, item])
-  );
+  // 웹 전용 표현 방식 수식어입니다.
+  const EXPRESSION = {
+    "1": "말로 표현하는",
+    "2": "행동으로 보여 주는"
+  };
 
+  // 웹 전용 16유형의 결과 문구입니다.
+  // 각 유형마다 한 줄 소개, 공유 문장, 앱 안내 문구가 다릅니다.
+  const WEB16 = {
+    "1111": {
+      hook: "여기 너랑 오고 싶었어",
+      share: "나는 말로 표현하는 햇살 미어캣! 예쁜 곳을 발견하면 너랑 같이 오고 싶다고 바로 말하는 편이래. 너는?",
+      cta: "새로운 곳을 발견할 때마다 함께 가자고 먼저 말해 주는 사람을 만나 보실래요?"
+    },
+    "1112": {
+      hook: "우리 다음 데이트, 벌써 찾아봤어",
+      share: "나는 행동으로 보여 주는 햇살 미어캣! 같이 가고 싶은 곳이 생기면 어느새 데이트 코스를 짜고 있대.",
+      cta: "무심코 가 보고 싶다고 한 곳을 기억하고 데려가 주는 사람을 만나 보실래요?"
+    },
+    "1121": {
+      hook: "오늘도 네 목소리가 듣고 싶어서",
+      share: "나는 말로 표현하는 모닥불 참새! 별일 없는 날에도 목소리가 듣고 싶다고 말하는 편이래.",
+      cta: "평범한 하루 끝에 보고 싶었다는 말을 건네는 사람을 만나 보실래요?"
+    },
+    "1122": {
+      hook: "네 몫도 하나 사 왔어",
+      share: "나는 행동으로 보여 주는 모닥불 참새! 맛있는 걸 사면 자연스럽게 두 개를 고르는 편이래.",
+      cta: "단골 빵집에 들렀다가 내가 좋아하는 빵도 챙겨 오는 사람을 만나 보실래요?"
+    },
+    "1211": {
+      hook: "그날 너랑 걸어서 더 좋았어",
+      share: "나는 말로 표현하는 노을 돌고래! 집에 돌아와서도 오늘 좋았던 순간을 다시 이야기하고 싶어 한대.",
+      cta: "함께 보낸 하루의 어느 순간이 좋았는지 들려주는 사람을 만나 보실래요?"
+    },
+    "1212": {
+      hook: "네가 좋아할 풍경을 저장해 뒀어",
+      share: "나는 행동으로 보여 주는 노을 돌고래! 혼자 걷다가도 다음에 같이 올 만한 곳을 기억해 두는 편이래.",
+      cta: "내가 좋아할 만한 산책길을 찾아 함께 걸어 주는 사람을 만나 보실래요?"
+    },
+    "1221": {
+      hook: "잘 자라는 말에 마음을 담아서",
+      share: "나는 말로 표현하는 무드등 알파카! 하루 끝에 주고받는 다정한 한마디를 좋아하는 편이래.",
+      cta: "잠들기 전 오늘도 수고했다는 말을 건네는 사람을 만나 보실래요?"
+    },
+    "1222": {
+      hook: "영화 시작 전에 네 간식부터",
+      share: "나는 행동으로 보여 주는 무드등 알파카! 같이 영화를 볼 때 네가 좋아하는 간식부터 챙기는 편이래.",
+      cta: "내가 좋아하는 간식과 편한 자리까지 기억해 주는 사람을 만나 보실래요?"
+    },
+    "2111": {
+      hook: "각자 보낸 하루, 만나서 들려줘",
+      share: "나는 말로 표현하는 등대 퍼핀! 각자 신나게 보내고 만나서는 얼마나 보고 싶었는지 말하는 편이래.",
+      cta: "내 시간을 존중하면서도 반가운 마음을 솔직히 전하는 사람을 만나 보실래요?"
+    },
+    "2112": {
+      hook: "네 일정에 맞춰 여행을 준비했어",
+      share: "나는 행동으로 보여 주는 등대 퍼핀! 서로 쉬는 날이 맞으면 작은 여행을 준비하고 싶어 한대.",
+      cta: "서로의 일정을 살피고 함께 떠날 날을 준비하는 사람을 만나 보실래요?"
+    },
+    "2121": {
+      hook: "바쁜 날에도 고맙다는 말은 꼭",
+      share: "나는 말로 표현하는 가로등 물총새! 자주 연락하지 않아도 고마운 마음은 또렷하게 전하는 편이래.",
+      cta: "익숙한 사이가 되어도 고맙다는 말을 아끼지 않는 사람을 만나 보실래요?"
+    },
+    "2122": {
+      hook: "약속한 자리에 조금 먼저",
+      share: "나는 행동으로 보여 주는 가로등 물총새! 약속 장소에 먼저 도착해 편한 자리를 찾아 두는 편이래.",
+      cta: "사소한 약속도 기억하고 꾸준히 지켜 주는 사람을 만나 보실래요?"
+    },
+    "2211": {
+      hook: "오래 생각한 만큼 진심을 담아",
+      share: "나는 말로 표현하는 별빛 거북이! 천천히 가까워지다가 좋아하는 이유를 차근차근 이야기하는 편이래.",
+      cta: "서로를 알아 가며 발견한 좋은 점을 하나씩 말해 주는 사람을 만나 보실래요?"
+    },
+    "2212": {
+      hook: "네가 말한 전시, 같이 가려고",
+      share: "나는 행동으로 보여 주는 별빛 거북이! 지난번에 네가 이야기한 전시 일정을 찾아 두는 편이래.",
+      cta: "내 관심사를 기억해 두었다가 새로운 경험을 함께 제안하는 사람을 만나 보실래요?"
+    },
+    "2221": {
+      hook: "조용한 밤에 꺼내는 한마디",
+      share: "나는 말로 표현하는 달빛 고슴도치! 둘만의 조용한 시간이 되면 속마음을 조금씩 꺼내는 편이래.",
+      cta: "편안한 저녁에 마음속 이야기를 천천히 들려주는 사람을 만나 보실래요?"
+    },
+    "2222": {
+      hook: "잠든 네 옆에 이불 한 장",
+      share: "나는 행동으로 보여 주는 달빛 고슴도치! 말없이 쉬는 시간에도 네가 불편한 건 없는지 살피는 편이래.",
+      cta: "말없이 쉬는 순간에도 작은 배려로 마음을 전하는 사람을 만나 보실래요?"
+    }
+  };
+
+  // 앞의 세 가지 성향은 앱과 동일합니다.
+  // 네 번째 성향은 웹에서만 계산합니다.
   const AXES = [
     {
       title: "연락 템포",
@@ -314,10 +423,23 @@
       ],
       different:
         "단골집 근처에 새로 생긴 카페를 가 보는 건 어때요?"
+    },
+    {
+      title: "표현 방식",
+      sides: [
+        "말로 표현하는 편",
+        "행동으로 보여 주는 편"
+      ],
+      same: [
+        "좋아하는 마음을 말로 주고받는 시간이 반가울 수 있어요.",
+        "서로의 작은 행동에 담긴 마음을 알아차리기 좋을 수 있어요."
+      ],
+      different:
+        "어떤 말이나 행동에서 사랑받는다고 느끼는지 서로 이야기해 보세요."
     }
   ];
 
-  // 가볍게 즐기는 데이트 카드용 문구입니다.
+  // 데이트 카드는 기존 8유형을 기준으로 사용합니다.
   const DATES = {
     "111": {
       title: "처음 가는 동네 탐험",
@@ -355,7 +477,6 @@
 
   const app = document.getElementById("app");
   const status = document.getElementById("status");
-
   const manualCopy = document.getElementById("manual-copy");
   const copyField = document.getElementById("copy-field");
   const closeCopy = document.getElementById("close-copy");
@@ -367,16 +488,56 @@
   let lastCopyButton = null;
   let navigationLocked = false;
 
-  // 주소에서 받은 값은 정해진 여덟 가지 코드만 허용합니다.
-  function validCode(value) {
-    return (
-      typeof value === "string" &&
-      /^[12]{3}$/.test(value) &&
-      Object.prototype.hasOwnProperty.call(TYPES, value)
-    );
+  // 기본 유형은 앞 세 자리입니다.
+  function baseCode(code) {
+    return code.slice(0, 3);
   }
 
-  // 앱 원본의 동점 처리 규칙을 그대로 적용합니다.
+  // 등록된 기존 8유형과 웹 전용 16유형만 허용합니다.
+  function validCode(value) {
+    if (
+      typeof value !== "string" ||
+      !/^[12]{3,4}$/.test(value)
+    ) {
+      return false;
+    }
+
+    if (
+      !Object.prototype.hasOwnProperty.call(
+        TYPES,
+        baseCode(value)
+      )
+    ) {
+      return false;
+    }
+
+    if (value.length === 3) {
+      return true;
+    }
+
+    return Object.prototype.hasOwnProperty.call(WEB16, value);
+  }
+
+  // 기존 링크에서는 수식어 없이 앱 원본 이름을 표시합니다.
+  function resultName(code) {
+    const name = TYPES[baseCode(code)].name;
+
+    if (code.length === 3) {
+      return name;
+    }
+
+    return `${EXPRESSION[code[3]]} ${name}`;
+  }
+
+  // 코드 길이에 따라 기존 문구와 새로운 문구를 구분합니다.
+  function webCopy(code) {
+    return code.length === 4
+      ? WEB16[code]
+      : WEB[code];
+  }
+
+  // 두 문항의 합이 0이면 첫 번째 문항의 부호를 따릅니다.
+  // 기존 세 가지 성향과 웹 전용 표현 방식 모두 동일합니다.
   function calculate(selected) {
     if (
       !Array.isArray(selected) ||
@@ -395,7 +556,7 @@
       }
     }
 
-    return [0, 2, 4].map(i => {
+    return [0, 2, 4, 6].map(i => {
       const first = QUESTIONS[i].loveScores[selected[i]];
       const second = QUESTIONS[i + 1].loveScores[selected[i + 1]];
 
@@ -413,7 +574,7 @@
     }).join("");
   }
 
-  // 사용자 입력이나 주소 문자열을 HTML로 해석하지 않습니다.
+  // 모든 화면은 DOM 요소와 일반 텍스트로 만듭니다.
   function element(tag, className, text) {
     const node = document.createElement(tag);
 
@@ -452,11 +613,11 @@
 
     manualCopy.hidden = true;
     copyField.value = "";
+    lastCopyButton = null;
 
     status.textContent = "";
 
     window.clearTimeout(statusTimer);
-
     window.scrollTo(0, 0);
 
     const title = screen.querySelector("h1");
@@ -471,24 +632,27 @@
     return element("div", "screen stack");
   }
 
+  // 배지 색상과 배지 안의 이름은 기존 8유형을 유지합니다.
   function makeBadge(code, small = false) {
+    const base = baseCode(code);
+
     const badge = element(
       "div",
-      `${small ? "mini-badge" : "badge"} tone-${code}`
+      `${small ? "mini-badge" : "badge"} tone-${base}`
     );
 
     badge.setAttribute("aria-hidden", "true");
 
     if (!small) {
       badge.append(
-        element("span", "", TYPES[code].name)
+        element("span", "", TYPES[base].name)
       );
     }
 
     return badge;
   }
 
-  // 공유 링크에서 불필요한 매개변수를 제거합니다.
+  // 공유 주소에는 필요한 유형 코드만 남깁니다.
   function cleanUrl() {
     const url = new URL(window.location.href);
 
@@ -514,7 +678,6 @@
     return url.href;
   }
 
-  // 친구의 결과와 내 결과를 함께 보는 주소입니다.
   function currentResultUrl(code) {
     const url = cleanUrl();
 
@@ -531,7 +694,7 @@
     try {
       window.history.replaceState(null, "", url);
     } catch {
-      // 주소 변경이 제한된 환경에서도 테스트는 계속 진행합니다.
+      // 주소 변경이 제한된 환경에서도 테스트는 진행합니다.
     }
   }
 
@@ -552,7 +715,7 @@
 
       return true;
     } catch {
-      // 일부 앱 내부 브라우저에서 자동 복사가 막힐 수 있습니다.
+      // 자동 복사를 지원하지 않는 브라우저의 직접 복사 기능입니다.
       lastCopyButton = sourceButton || null;
 
       manualCopy.hidden = false;
@@ -582,7 +745,7 @@
 
         return;
       } catch (error) {
-        // 사용자가 공유창을 직접 닫았다면 복사하지 않습니다.
+        // 사용자가 공유창을 닫으면 추가 복사를 하지 않습니다.
         if (error && error.name === "AbortError") {
           return;
         }
@@ -594,7 +757,6 @@
 
   closeCopy.addEventListener("click", () => {
     manualCopy.hidden = true;
-
     copyField.value = "";
 
     if (lastCopyButton && lastCopyButton.isConnected) {
@@ -634,7 +796,7 @@
         element(
           "strong",
           "",
-          `${TYPES[friendCode].name} 친구가 궁금해해요`
+          `${resultName(friendCode)} 친구가 궁금해해요`
         ),
         element(
           "p",
@@ -688,13 +850,17 @@
       element(
         "p",
         "hero-copy",
-        "연락하는 순간부터 함께 쉬는 주말까지. 내가 사랑하는 방식을 찾아보세요."
+        "연락하는 순간부터 마음을 표현하는 방법까지. 내가 사랑하는 방식을 찾아보세요."
       )
     );
 
     const chips = element("div", "chips");
 
-    ["6가지 질문", "8가지 불빛", "친구 궁합"].forEach(text => {
+    [
+      "8가지 질문",
+      "16가지 불빛",
+      "친구 궁합"
+    ].forEach(text => {
       chips.append(element("span", "chip", text));
     });
 
@@ -737,6 +903,7 @@
         }
 
         if (current === 0) {
+          answers = [];
           renderIntro();
           return;
         }
@@ -783,28 +950,29 @@
         "",
         "answer",
         () => {
-          if (navigationLocked) {
+          if (navigationLocked || !screen.isConnected) {
             return;
           }
 
           navigationLocked = true;
-
           answers[current] = index;
 
           for (const item of choices.children) {
             item.disabled = true;
+
             item.setAttribute(
               "aria-pressed",
               item === choice ? "true" : "false"
             );
           }
 
+          // 연속 터치로 다음 질문까지 선택되는 일을 줄입니다.
           window.setTimeout(() => {
-            navigationLocked = false;
-
             if (!screen.isConnected) {
               return;
             }
+
+            navigationLocked = false;
 
             if (current === QUESTIONS.length - 1) {
               const code = calculate(answers);
@@ -818,8 +986,6 @@
             current += 1;
 
             renderQuestion();
-
-            // 연속 터치로 다음 문항까지 선택되는 일을 줄입니다.
           }, 220);
         }
       );
@@ -861,12 +1027,29 @@
   }
 
   function resultCard(code, shared) {
-    const type = TYPES[code];
-    const web = WEB_BY_CODE.get(code);
+    const type = TYPES[baseCode(code)];
+    const web = webCopy(code);
 
     const card = element("section", "result-card");
 
     card.setAttribute("aria-label", "연애 불빛 결과 카드");
+
+    const heading = element("h1");
+
+    // 긴 이름은 수식어와 기본 유형을 두 줄로 표시합니다.
+    if (code.length === 4) {
+      heading.append(
+        element(
+          "span",
+          "result-prefix",
+          EXPRESSION[code[3]]
+        ),
+        document.createTextNode(" "),
+        element("span", "result-name", type.name)
+      );
+    } else {
+      heading.textContent = type.name;
+    }
 
     card.append(
       element(
@@ -875,7 +1058,7 @@
         shared ? "친구가 공유한 연애 불빛" : "나의 연애 불빛"
       ),
       makeBadge(code),
-      element("h1", "", type.name),
+      heading,
       element("p", "hook", web.hook),
       element("p", "result-description", type.oneLiner)
     );
@@ -906,15 +1089,23 @@
   function renderAxes(code) {
     const section = element("section", "panel white");
 
+    const isExtended = code.length === 4;
+
     section.append(
-      element("h2", "", "세 가지 연애 성향")
+      element(
+        "h2",
+        "",
+        isExtended
+          ? "네 가지 연애 성향"
+          : "세 가지 연애 성향"
+      )
     );
 
-    AXES.forEach((axis, index) => {
+    // 이전 결과에는 존재하지 않는 표현 방식을 추정하지 않습니다.
+    AXES.slice(0, code.length).forEach((axis, index) => {
       const side = Number(code[index]);
 
       const item = element("div", "axis");
-
       const track = element("div", "axis-track");
 
       track.setAttribute("aria-hidden", "true");
@@ -950,7 +1141,7 @@
     section.append(
       element(
         "p",
-        "muted small",
+        "muted small axis-note",
         "막대는 어느 쪽에 가까운지를 보여 줘요. 양쪽 모두 각자의 매력이 있어요."
       )
     );
@@ -959,7 +1150,7 @@
   }
 
   function renderDetails(code) {
-    const type = TYPES[code];
+    const type = TYPES[baseCode(code)];
 
     const section = element("section", "panel stack");
 
@@ -994,11 +1185,11 @@
       )
     );
 
-    const web = WEB_BY_CODE.get(code);
+    // 추천은 앱과 같은 기본 8유형을 기준으로 합니다.
+    const web = WEB[baseCode(code)];
 
     web.matches.forEach(match => {
       const row = element("div", "match");
-
       const copy = element("div");
 
       copy.append(
@@ -1014,15 +1205,13 @@
       section.append(row);
     });
 
-    const note = element(
-      "p",
-      "muted small",
-      "비슷한 연애 성향을 바탕으로 한 재미용 추천이에요."
+    section.append(
+      element(
+        "p",
+        "muted small match-note",
+        "비슷한 연애 성향을 바탕으로 한 재미용 추천이에요."
+      )
     );
-
-    note.style.marginTop = "16px";
-
-    section.append(note);
 
     return section;
   }
@@ -1030,15 +1219,23 @@
   function renderComparison(code, friend) {
     const section = element("section", "panel pink");
 
+    // 양쪽 모두 가지고 있는 성향만 비교합니다.
+    // 4자리와 4자리면 네 가지, 그 외에는 세 가지입니다.
+    const commonLength = Math.min(code.length, friend.length);
+
+    const sameBase = baseCode(code) === baseCode(friend);
+
+    let comparisonTitle = "우리의 마음이 만나는 순간";
+
+    if (code === friend) {
+      comparisonTitle = "우리, 같은 불빛이네요";
+    } else if (sameBase) {
+      comparisonTitle = "우리, 기본 불빛이 같아요";
+    }
+
     section.append(
       element("p", "eyebrow", "우리 둘의 연애 불빛"),
-      element(
-        "h2",
-        "",
-        code === friend
-          ? "우리, 같은 불빛이네요"
-          : "우리의 마음이 만나는 순간"
-      )
+      element("h2", "", comparisonTitle)
     );
 
     const comparison = element("div", "comparison");
@@ -1049,7 +1246,7 @@
       node.append(
         makeBadge(typeCode, true),
         element("p", "muted small", label),
-        element("strong", "", TYPES[typeCode].name)
+        element("strong", "", resultName(typeCode))
       );
 
       return node;
@@ -1063,7 +1260,7 @@
 
     section.append(comparison);
 
-    AXES.forEach((axis, index) => {
+    AXES.slice(0, commonLength).forEach((axis, index) => {
       const same = code[index] === friend[index];
 
       const row = element("div", "comparison-item");
@@ -1103,6 +1300,16 @@
       section.append(row);
     });
 
+    if (code.length !== friend.length) {
+      section.append(
+        element(
+          "p",
+          "small muted comparison-note",
+          "이전 테스트 결과가 포함되어 두 사람의 공통 성향 세 가지만 비교했어요."
+        )
+      );
+    }
+
     section.append(
       element(
         "p",
@@ -1115,7 +1322,7 @@
   }
 
   function renderShareActions(code, shared) {
-    const web = WEB_BY_CODE.get(code);
+    const web = webCopy(code);
 
     const section = element("section", "actions");
 
@@ -1128,10 +1335,7 @@
             friendCode = code;
             startQuiz();
           }
-        )
-      );
-
-      section.append(
+        ),
         button(
           "이 결과 링크 복사",
           "btn outline",
@@ -1150,10 +1354,7 @@
         "p",
         "center muted small",
         "위 카드를 캡처해서 스토리에도 올려 보세요."
-      )
-    );
-
-    section.append(
+      ),
       button(
         "내 결과 공유하기",
         "btn primary",
@@ -1177,7 +1378,7 @@
         "btn secondary",
         event => shareLink(
           "우리 둘, 연애하면 잘 맞을까?",
-          `나는 ${TYPES[code].name}이래. 너도 해 보고 우리 궁합을 확인해 봐!`,
+          `나는 ${resultName(code)} 유형이래. 너도 해 보고 우리 궁합을 확인해 봐!`,
           inviteUrl(code),
           event.currentTarget
         )
@@ -1226,17 +1427,15 @@
     );
 
     const grid = element("div", "game-grid");
-
     const output = element("div", "game-output");
 
     output.setAttribute("aria-live", "polite");
     output.setAttribute("aria-atomic", "true");
-
     output.hidden = true;
 
     const replay = button(
       "카드 다시 섞기",
-      "btn outline",
+      "btn outline game-replay",
       () => {
         resetGame();
 
@@ -1249,7 +1448,6 @@
     );
 
     replay.hidden = true;
-    replay.style.marginTop = "12px";
 
     function resetGame() {
       grid.replaceChildren();
@@ -1260,10 +1458,11 @@
 
       let opened = false;
 
-      const matches = WEB_BY_CODE.get(code).matches;
+      const base = baseCode(code);
+      const matches = WEB[base].matches;
 
       const deck = shuffle([
-        code,
+        base,
         matches[0].code,
         matches[1].code
       ]);
@@ -1296,7 +1495,7 @@
               element(
                 "p",
                 "small muted",
-                `${TYPES[typeCode].name}과 함께 상상해 보세요.`
+                `${TYPES[typeCode].name} 유형과 함께 상상해 보세요.`
               )
             );
 
@@ -1325,7 +1524,7 @@
 
     box.append(
       element("p", "eyebrow", "PICKON LOVE"),
-      element("h2", "", WEB_BY_CODE.get(code).cta),
+      element("h2", "", webCopy(code).cta),
       element(
         "p",
         "muted",
@@ -1344,7 +1543,12 @@
 
     box.append(
       link,
-      element("p", "small muted", "만 19세 이상 이용 가능")
+      element("p", "small muted", "만 19세 이상 이용 가능"),
+      element(
+        "p",
+        "small muted app-type-note",
+        "앱에서는 기본 8가지 불빛으로 보여요."
+      )
     );
 
     return box;
@@ -1359,7 +1563,7 @@
     const screen = makeScreen();
 
     document.title =
-      `${TYPES[code].name} | 나의 연애 불빛 찾기`;
+      `${resultName(code)} | 나의 연애 불빛 찾기`;
 
     screen.append(resultCard(code, shared));
 
@@ -1407,6 +1611,7 @@
           friendCode = null;
           answers = [];
           current = 0;
+          navigationLocked = false;
 
           updateUrl(cleanUrl().href);
           renderIntro();
@@ -1423,16 +1628,20 @@
   function loadFromUrl() {
     const url = new URL(window.location.href);
 
+    answers = [];
+    current = 0;
+    navigationLocked = false;
+
     const incoming = url.searchParams.get("with");
 
     friendCode = validCode(incoming) ? incoming : null;
 
-    const matched = /^#r=([12]{3})$/.exec(url.hash);
+    // 기존 3자리와 웹 전용 4자리 결과 링크를 모두 지원합니다.
+    const matched = /^#r=([12]{3,4})$/.exec(url.hash);
 
     if (matched && validCode(matched[1])) {
       const code = matched[1];
 
-      // 궁합 주소에 결과가 함께 있으면 두 유형을 비교합니다.
       renderResult(code, !friendCode);
 
       return;
