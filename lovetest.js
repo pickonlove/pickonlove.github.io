@@ -70,8 +70,6 @@
       ],
       loveScores: [-2, -1, 1, 2]
     },
-
-    // 웹 전용 7번 문항
     {
       id: "web_expression_01",
       text: "연인이 유난히 힘든 하루를 보냈대요. 가장 먼저 하고 싶은 건?",
@@ -83,8 +81,6 @@
       ],
       loveScores: [2, 1, -1, -2]
     },
-
-    // 웹 전용 8번 문항
     {
       id: "web_expression_02",
       text: "문득 연인이 참 좋다고 느껴져요. 내 마음을 어떻게 전할까요?",
@@ -99,7 +95,6 @@
   ];
 
   // 앱 원본 8유형입니다.
-  // 이름과 설명은 변경하지 않습니다.
   const TYPES = {
     "111": {
       name: "햇살 미어캣",
@@ -146,7 +141,7 @@
       oneLiner: "제자리에서 꾸준하고 분명한 사람",
       comfortable: "약속과 계획이 분명할 때",
       charm: "한결같아서 믿음이 가요",
-      tip: "새로운 경험을 좋아하는 상대라면, 익숙한 곳에서 새 메뉴 하나를 골라 보는 것처럼 작게 시작해 보면 좋아요.",
+      tip: "익숙한 곳을 좋아하는 상대라면, 익숙한 곳에서 새 메뉴 하나를 골라 보는 것처럼 작게 시작해 보면 좋아요.",
       topic: "하루 중에 꼭 지키는 나만의 습관이 있어요?"
     },
     "221": {
@@ -269,7 +264,7 @@
         },
         {
           code: "211",
-          reason: "각자의 시간을 보내고 만나서 새로운 이야기를 만들기 좋아요."
+          reason: "각자의 시간을 존중하면서 함께 새로운 이야기를 만들기 좋아요."
         }
       ],
       cta: "서두르지 않고 나만의 속도로 가까워질 사람을 만나 보실래요?"
@@ -291,14 +286,12 @@
     }
   };
 
-  // 웹 전용 표현 방식 수식어입니다.
   const EXPRESSION = {
     "1": "말로 표현하는",
     "2": "행동으로 보여 주는"
   };
 
   // 웹 전용 16유형의 결과 문구입니다.
-  // 각 유형마다 한 줄 소개, 공유 문장, 앱 안내 문구가 다릅니다.
   const WEB16 = {
     "1111": {
       hook: "여기 너랑 오고 싶었어",
@@ -382,8 +375,27 @@
     }
   };
 
-  // 앞의 세 가지 성향은 앱과 동일합니다.
-  // 네 번째 성향은 웹에서만 계산합니다.
+  // 사용자가 직접 고르는 성격 유형별 재미용 문구입니다.
+  // 테스트 점수와 궁합 계산에는 사용하지 않습니다.
+  const MBTI_LINES = Object.freeze({
+    ENFP: "이 불빛에 설레는 한마디를 더하면 오늘의 고백 완성!",
+    ENFJ: "이 불빛 아래서 우리, 서로의 하루를 물어볼까요?",
+    ENTP: "이 불빛을 켜고 시작하는 오늘의 주제, 썸일까 사랑일까?",
+    ENTJ: "이 불빛과 함께라면 다음 데이트는 어디로 갈까요?",
+    ESFP: "이 불빛에 좋아하는 노래 한 곡이면 데이트 분위기 완성!",
+    ESFJ: "이 불빛 옆에 둘이 앉을 작은 자리를 마련해 볼까요?",
+    ESTP: "이 불빛을 따라 오늘은 예정에 없던 산책 어때요?",
+    ESTJ: "이번 주 달력에 이 불빛을 켤 날 하나 표시해 볼까요?",
+    INFP: "이 불빛을 담아 아직 보내지 않은 편지를 써 볼까요?",
+    INFJ: "이 불빛 아래라면 마음속 이야기를 하나 꺼내도 좋겠어요.",
+    INTP: "이 불빛이 켜진 이유, 혹시 우리 둘만의 작은 사건일까요?",
+    INTJ: "이 불빛이 등장하는 우리만의 다음 장면은 어떤 모습일까요?",
+    ISFP: "이 불빛에 오늘의 노을을 섞으면 무슨 색이 될까요?",
+    ISFJ: "이 불빛 옆에 좋아하는 간식 하나 살짝 놓아둘게요.",
+    ISTP: "이 불빛을 켜 두고 말없이 나란히 걷는 것도 좋겠어요.",
+    ISTJ: "이 불빛이 처음 켜진 오늘을 기념일로 남겨 볼까요?"
+  });
+
   const AXES = [
     {
       title: "연락 템포",
@@ -439,7 +451,6 @@
     }
   ];
 
-  // 데이트 카드는 기존 8유형을 기준으로 사용합니다.
   const DATES = {
     "111": {
       title: "처음 가는 동네 탐험",
@@ -488,12 +499,14 @@
   let lastCopyButton = null;
   let navigationLocked = false;
 
-  // 기본 유형은 앞 세 자리입니다.
+  // 현재 결과 화면에서만 사용하는 선택값입니다.
+  // 저장소, 쿠키, 주소, 서버에 기록하지 않습니다.
+  let selectedMbti = null;
+
   function baseCode(code) {
     return code.slice(0, 3);
   }
 
-  // 등록된 기존 8유형과 웹 전용 16유형만 허용합니다.
   function validCode(value) {
     if (
       typeof value !== "string" ||
@@ -518,7 +531,13 @@
     return Object.prototype.hasOwnProperty.call(WEB16, value);
   }
 
-  // 기존 링크에서는 수식어 없이 앱 원본 이름을 표시합니다.
+  function validMbti(value) {
+    return (
+      typeof value === "string" &&
+      Object.prototype.hasOwnProperty.call(MBTI_LINES, value)
+    );
+  }
+
   function resultName(code) {
     const name = TYPES[baseCode(code)].name;
 
@@ -529,15 +548,22 @@
     return `${EXPRESSION[code[3]]} ${name}`;
   }
 
-  // 코드 길이에 따라 기존 문구와 새로운 문구를 구분합니다.
   function webCopy(code) {
     return code.length === 4
       ? WEB16[code]
       : WEB[code];
   }
 
+  // 공유 버튼을 누르는 시점의 선택값을 반영합니다.
+  function resultShareText(code) {
+    if (!validMbti(selectedMbti)) {
+      return webCopy(code).share;
+    }
+
+    return `내 연애 불빛은 ${selectedMbti} × ${resultName(code)}! 너는 어떤 조합이 나올지 궁금해. 연애 불빛 테스트`;
+  }
+
   // 두 문항의 합이 0이면 첫 번째 문항의 부호를 따릅니다.
-  // 기존 세 가지 성향과 웹 전용 표현 방식 모두 동일합니다.
   function calculate(selected) {
     if (
       !Array.isArray(selected) ||
@@ -574,7 +600,6 @@
     }).join("");
   }
 
-  // 모든 화면은 DOM 요소와 일반 텍스트로 만듭니다.
   function element(tag, className, text) {
     const node = document.createElement(tag);
 
@@ -632,7 +657,6 @@
     return element("div", "screen stack");
   }
 
-  // 배지 색상과 배지 안의 이름은 기존 8유형을 유지합니다.
   function makeBadge(code, small = false) {
     const base = baseCode(code);
 
@@ -652,7 +676,7 @@
     return badge;
   }
 
-  // 공유 주소에는 필요한 유형 코드만 남깁니다.
+  // 공유 주소에는 기존 불빛 코드만 남깁니다.
   function cleanUrl() {
     const url = new URL(window.location.href);
 
@@ -715,7 +739,6 @@
 
       return true;
     } catch {
-      // 자동 복사를 지원하지 않는 브라우저의 직접 복사 기능입니다.
       lastCopyButton = sourceButton || null;
 
       manualCopy.hidden = false;
@@ -745,13 +768,14 @@
 
         return;
       } catch (error) {
-        // 사용자가 공유창을 닫으면 추가 복사를 하지 않습니다.
         if (error && error.name === "AbortError") {
           return;
         }
       }
     }
 
+    // 공유 기능을 지원하지 않으면 기존처럼 링크만 복사합니다.
+    // 성격 유형을 클립보드에 자동으로 기록하지 않습니다.
     await copyLink(url, sourceButton);
   }
 
@@ -772,6 +796,7 @@
     answers = [];
     current = 0;
     navigationLocked = false;
+    selectedMbti = null;
 
     const url = cleanUrl();
 
@@ -785,6 +810,8 @@
   }
 
   function renderIntro() {
+    selectedMbti = null;
+
     const screen = makeScreen();
 
     document.title = "나의 연애 불빛 찾기 | 픽온러브";
@@ -966,7 +993,6 @@
             );
           }
 
-          // 연속 터치로 다음 질문까지 선택되는 일을 줄입니다.
           window.setTimeout(() => {
             if (!screen.isConnected) {
               return;
@@ -1036,7 +1062,6 @@
 
     const heading = element("h1");
 
-    // 긴 이름은 수식어와 기본 유형을 두 줄로 표시합니다.
     if (code.length === 4) {
       heading.append(
         element(
@@ -1086,6 +1111,223 @@
     return card;
   }
 
+  // 내 결과에만 성격 유형 선택 영역을 표시합니다.
+  // 선택할 때 결과 화면 전체를 다시 만들지 않습니다.
+  function renderMbtiSection(code) {
+    const section = element("section", "panel white stack");
+
+    const heading = element(
+      "h2",
+      "",
+      "내 성격 유형 더하기 (선택)"
+    );
+
+    heading.id = "mbti-heading";
+
+    section.setAttribute("aria-labelledby", heading.id);
+
+    const description = element(
+      "p",
+      "muted",
+      "알고 있는 MBTI 유형을 직접 골라 보세요. 나만의 조합 카드가 완성돼요."
+    );
+
+    description.id = "mbti-description";
+
+    const grid = element("div", "mbti-grid");
+
+    grid.setAttribute("role", "group");
+    grid.setAttribute("aria-labelledby", heading.id);
+    grid.setAttribute("aria-describedby", description.id);
+
+    // 기존 HTML과 보안 정책을 그대로 사용할 수 있도록
+    // 새 영역의 배치만 DOM 스타일 속성으로 지정합니다.
+    Object.assign(grid.style, {
+      display: "grid",
+      gridTemplateColumns: "repeat(4, minmax(48px, 1fr))",
+      gap: "8px"
+    });
+
+    const typeButtons = new Map();
+
+    const output = element("div");
+
+    output.setAttribute("aria-live", "polite");
+    output.setAttribute("aria-atomic", "true");
+
+    const combination = element(
+      "div",
+      "result-card stack center"
+    );
+
+    combination.hidden = true;
+
+    combination.setAttribute(
+      "aria-label",
+      "나만의 연애 불빛 조합 카드"
+    );
+
+    const combinationTitle = element("h3", "accent");
+
+    Object.assign(combinationTitle.style, {
+      fontSize: "19px",
+      lineHeight: "1.55",
+      textWrap: "balance"
+    });
+
+    const combinationLine = element("p");
+
+    combinationLine.style.textWrap = "balance";
+
+    const combinationBadge = makeBadge(code, true);
+
+    combinationBadge.style.margin = "0 auto";
+
+    combination.append(
+      element("p", "eyebrow", "나만의 연애 불빛"),
+      combinationBadge,
+      combinationTitle,
+      combinationLine,
+      element("p", "card-signature", "PICKON LOVE")
+    );
+
+    const disclaimer = element(
+      "p",
+      "small muted center",
+      "MBTI 유형은 직접 고른 값이에요. 이 테스트는 MBTI 검사가 아니에요."
+    );
+
+    disclaimer.hidden = true;
+    disclaimer.style.marginTop = "10px";
+
+    output.append(combination, disclaimer);
+
+    // 빈 결과 영역이 불필요한 공간을 차지하지 않게 합니다.
+    output.hidden = true;
+
+    const unknown = button(
+      "잘 모르겠어요",
+      "btn outline",
+      () => {
+        clearSelection();
+
+        announce("성격 유형을 고르지 않아도 결과를 공유할 수 있어요.");
+      }
+    );
+
+    const clear = button(
+      "선택 지우기",
+      "btn plain",
+      () => {
+        const previousButton = typeButtons.get(selectedMbti);
+
+        clearSelection();
+
+        if (previousButton) {
+          previousButton.focus({ preventScroll: true });
+        }
+
+        announce("성격 유형 선택을 지웠어요.");
+      }
+    );
+
+    clear.hidden = true;
+
+    function updateButtons() {
+      for (const [type, typeButton] of typeButtons) {
+        const active = selectedMbti === type;
+
+        typeButton.setAttribute(
+          "aria-pressed",
+          active ? "true" : "false"
+        );
+
+        typeButton.classList.toggle("primary", active);
+        typeButton.classList.toggle("outline", !active);
+
+        typeButton.style.boxShadow = active
+          ? "inset 0 0 0 2px var(--deep)"
+          : "none";
+      }
+    }
+
+    function clearSelection() {
+      selectedMbti = null;
+
+      updateButtons();
+
+      combinationTitle.textContent = "";
+      combinationLine.textContent = "";
+
+      combination.hidden = true;
+      disclaimer.hidden = true;
+      output.hidden = true;
+      clear.hidden = true;
+    }
+
+    function selectType(type) {
+      if (!validMbti(type)) {
+        return;
+      }
+
+      // 같은 유형을 다시 누르면 선택을 해제합니다.
+      if (selectedMbti === type) {
+        clearSelection();
+        announce("성격 유형 선택을 지웠어요.");
+        return;
+      }
+
+      selectedMbti = type;
+
+      updateButtons();
+
+      output.hidden = false;
+      combination.hidden = false;
+      disclaimer.hidden = false;
+      clear.hidden = false;
+
+      combinationTitle.textContent =
+        `${type} × ${resultName(code)}`;
+
+      combinationLine.textContent = MBTI_LINES[type];
+    }
+
+    Object.keys(MBTI_LINES).forEach(type => {
+      const typeButton = button(
+        type,
+        "btn outline",
+        () => selectType(type)
+      );
+
+      typeButton.setAttribute("aria-pressed", "false");
+
+      Object.assign(typeButton.style, {
+        minWidth: "48px",
+        minHeight: "48px",
+        padding: "10px 2px",
+        fontSize: "14px",
+        lineHeight: "1.4",
+        letterSpacing: "0",
+        whiteSpace: "nowrap",
+        borderRadius: "var(--r-sm)"
+      });
+
+      typeButtons.set(type, typeButton);
+      grid.append(typeButton);
+    });
+
+    section.append(
+      heading,
+      description,
+      grid,
+      unknown,
+      output,
+      clear
+    );
+
+    return section;
+  }
+
   function renderAxes(code) {
     const section = element("section", "panel white");
 
@@ -1101,7 +1343,6 @@
       )
     );
 
-    // 이전 결과에는 존재하지 않는 표현 방식을 추정하지 않습니다.
     AXES.slice(0, code.length).forEach((axis, index) => {
       const side = Number(code[index]);
 
@@ -1185,7 +1426,6 @@
       )
     );
 
-    // 추천은 앱과 같은 기본 8유형을 기준으로 합니다.
     const web = WEB[baseCode(code)];
 
     web.matches.forEach(match => {
@@ -1219,8 +1459,6 @@
   function renderComparison(code, friend) {
     const section = element("section", "panel pink");
 
-    // 양쪽 모두 가지고 있는 성향만 비교합니다.
-    // 4자리와 4자리면 네 가지, 그 외에는 세 가지입니다.
     const commonLength = Math.min(code.length, friend.length);
 
     const sameBase = baseCode(code) === baseCode(friend);
@@ -1322,8 +1560,6 @@
   }
 
   function renderShareActions(code, shared) {
-    const web = webCopy(code);
-
     const section = element("section", "actions");
 
     if (shared) {
@@ -1360,7 +1596,7 @@
         "btn primary",
         event => shareLink(
           "나의 연애 불빛 찾기",
-          web.share,
+          resultShareText(code),
           resultUrl(code),
           event.currentTarget
         )
@@ -1560,12 +1796,20 @@
       return;
     }
 
+    // 이전 결과에서 선택한 성격 유형을 가져오지 않습니다.
+    selectedMbti = null;
+
     const screen = makeScreen();
 
     document.title =
       `${resultName(code)} | 나의 연애 불빛 찾기`;
 
     screen.append(resultCard(code, shared));
+
+    // 친구가 공유한 결과에는 내 성격 유형을 덧붙이지 않습니다.
+    if (!shared) {
+      screen.append(renderMbtiSection(code));
+    }
 
     if (validCode(friendCode)) {
       screen.append(
@@ -1612,6 +1856,7 @@
           answers = [];
           current = 0;
           navigationLocked = false;
+          selectedMbti = null;
 
           updateUrl(cleanUrl().href);
           renderIntro();
@@ -1621,7 +1866,6 @@
 
     showScreen(screen);
 
-    // 결과를 만든 뒤에는 개별 답변을 보관하지 않습니다.
     answers = [];
   }
 
@@ -1631,12 +1875,12 @@
     answers = [];
     current = 0;
     navigationLocked = false;
+    selectedMbti = null;
 
     const incoming = url.searchParams.get("with");
 
     friendCode = validCode(incoming) ? incoming : null;
 
-    // 기존 3자리와 웹 전용 4자리 결과 링크를 모두 지원합니다.
     const matched = /^#r=([12]{3,4})$/.exec(url.hash);
 
     if (matched && validCode(matched[1])) {
