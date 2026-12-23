@@ -11,84 +11,212 @@
 <meta name="apple-itunes-app" content="app-id=6845802739">
 <title>이메일 확인 | 픽온러브 (PICKON LOVE)</title>
 <style>
-  :root { --ink:#1F1F24; --sub:#5C5C66; --line:#E8E8EC; --soft:#F7F7F8; --brand:#FF5C7A; --link:#C42A55; }
-  * { box-sizing:border-box; }
-  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
-  body { margin:0; background:#fff; color:var(--ink); font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif; font-size:16px; line-height:1.75; word-break:keep-all; overflow-wrap:break-word; }
-  .bar { height:4px; background:var(--brand); }
-  .wrap { max-width:720px; margin:0 auto; padding:20px 20px 64px; }
-  .brand { display:inline-flex; align-items:center; gap:6px; color:var(--ink); font-weight:700; font-size:15px; text-decoration:none; }
-  .brand svg { width:16px; height:16px; flex:none; }
-  .brand small { color:var(--sub); font-weight:400; font-size:13px; }
-  nav.pages { margin:12px 0 28px; padding:8px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:14px; line-height:2.1; }
-  nav.pages a { color:var(--sub); text-decoration:none; margin-right:14px; white-space:nowrap; }
-  nav.pages a[aria-current="page"] { color:var(--ink); font-weight:700; }
-  h1 { font-size:26px; line-height:1.35; margin:0 0 6px; }
-  .meta { color:var(--sub); font-size:14px; margin:0 0 20px; }
-  h2 { font-size:20px; line-height:1.45; margin:44px 0 12px; scroll-margin-top:16px; }
-  h3 { font-size:17px; line-height:1.5; margin:24px 0 8px; }
-  p { margin:0 0 12px; }
-  ul, ol { margin:0 0 12px; padding-left:1.35em; }
-  li { margin:4px 0; }
-  a { color:var(--link); text-underline-offset:2px; }
-  a:focus-visible { outline:2px solid var(--link); outline-offset:2px; }
-  .box { background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:16px 0; }
-  .box > :last-child { margin-bottom:0; }
-  .key { border:1px solid var(--line); border-left:4px solid var(--ink); border-radius:0 14px 14px 0; padding:14px 16px; margin:16px 0; }
-  .key > :last-child { margin-bottom:0; }
-  .tw { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 16px; }
-  table { width:100%; border-collapse:collapse; font-size:15px; }
-  .tw table { min-width:520px; }
-  th, td { border:1px solid var(--line); padding:10px; text-align:left; vertical-align:top; }
-  th { background:var(--soft); font-weight:700; }
-  .menu { padding:0 4px; border:1px solid var(--line); border-radius:6px; background:#fff; font-weight:700; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
-  .mail { font-size:18px; font-weight:700; }
-  .sub { color:var(--sub); }
-  footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); color:var(--sub); font-size:14px; }
-  footer p { margin:0 0 4px; }
-  @media (max-width:480px) { h1 { font-size:23px; } h2 { font-size:19px; } th, td { padding:8px; font-size:14px; } }
-  @media print { .bar, nav.pages { display:none; } a { color:var(--ink); } }
-  .cta { display:block; text-align:center; background:var(--link); color:#fff; font-weight:700; font-size:17px; line-height:1.5; text-decoration:none; padding:14px 18px; border-radius:14px; margin:12px 0; }
-  .cta.line { background:#fff; color:var(--link); border:1.5px solid var(--link); }
+:root{--ink:#1e1d22;--sub:#5b5a63;--border:#e5e3eb;--wash:#f7f7fb;--accent:#9a2848;--rose:#fff1f3;--violet:#4b3f8f;--paper:#fff}
+*{box-sizing:border-box}
+body,h1,h2,p,fieldset{margin:0}
+body{color:var(--ink);background:var(--wash);font:1rem/1.58 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overflow-wrap:anywhere}
+main{container-type:inline-size;max-width:640px;margin:auto;padding:24px 20px max(36px,env(safe-area-inset-bottom))}
+.bar,.brand,nav{display:flex;align-items:center;flex-wrap:wrap}
+.bar{justify-content:space-between;gap:4px 12px;margin-bottom:16px}
+.brand{font-size:1.125rem;font-weight:800;letter-spacing:-.055em;gap:7px}
+.brand svg{flex:none;width:28px;height:28px}
+.bar small{color:var(--sub);font-size:.8125rem;letter-spacing:.05em}
+fieldset{padding:0;border:0;min-inline-size:0}
+.hide,.lang{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+label,a,summary{touch-action:manipulation}
+label,summary{cursor:pointer}
+.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--paper);border-radius:16px;border:1px solid var(--border);padding:4px;gap:3px}
+label{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 2px;font-size:.875rem;font-weight:600;text-align:center;color:var(--sub);border-radius:12px}
+label:hover{background:var(--rose)}
+article{display:none;letter-spacing:-.01em}
+article:lang(ko){word-break:keep-all;letter-spacing:-.027em}
+.hero{margin:16px 0 12px;background:linear-gradient(118deg,#ffeaf1 8%,#fff1df 63%,#f2ecff);border-radius:24px;padding:20px 22px}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--accent);font-weight:700;font-size:.875rem}
+.kicker svg{width:46px;height:34px;flex:none}
+h1{font-size:clamp(1.45rem,5vw,1.875rem);line-height:1.35;letter-spacing:-.035em;margin:10px 0 8px;text-wrap:balance}
+.routes{border:1px solid var(--border);border-radius:22px;padding:0 20px;margin-bottom:14px;background:var(--paper)}
+section{padding:18px 0}
+section+section,details+details{border-top:1px solid var(--border)}
+h2,summary{display:flex;font-weight:700;font-size:1.0625rem;line-height:1.45;gap:10px;align-items:center;letter-spacing:-.02em}
+h2{margin-bottom:6px;color:var(--violet)}
+h2 svg{flex:none;width:22px;height:22px}
+section p{padding-inline-start:32px}
+strong{font-weight:700;color:var(--accent)}
+summary{min-height:56px;justify-content:space-between;padding:13px 3px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;margin-right:5px;transform:rotate(45deg) translateY(-2px)}
+details[open] summary::after{transform:rotate(225deg) translateY(-2px)}
+details p{margin:0 3px 12px}
+details p:last-child{margin-bottom:20px}
+.help{padding:0 18px;background:var(--paper);border:1px solid var(--border);border-radius:20px}
+.note{margin:18px 3px 0;font-size:.90625rem;color:var(--sub)}
+a{min-width:48px;min-height:48px;display:inline-flex;align-items:center;color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+article>a{font-weight:700;margin:0 3px}
+nav{border-top:1px solid var(--border);gap:0 18px;padding:8px 3px}
+nav a{color:var(--sub);font-size:.875rem}
+.launch{width:100%;justify-content:center;gap:8px;padding:13px 12px;min-height:54px;margin-top:16px;background:#c42a55;color:#fff;font-size:1.0625rem;font-weight:750;line-height:1.45;text-decoration:none;border-radius:16px;text-align:center}
+.launch svg{flex:none;width:21px;height:21px}
+.launch:hover{background:#9a2848}
+.manual{font-size:.90625rem;color:var(--sub);margin:14px 0 0}
+.install{font-weight:700;gap:4px;line-height:1.45}
+.install svg{flex:none;width:18px;height:18px}
+.hero{padding-bottom:8px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+@media(max-width:380px){main{padding:14px 12px 32px}.hero{padding:16px 16px 6px}.routes,.help{padding-inline:14px}section p{padding:0}.bar{margin-bottom:12px}h2,summary{font-size:1rem}}
+@container (max-width:18rem){.options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:8.75rem){.options{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+@media(forced-colors:active){.hero,.help,.routes{border:1px solid CanvasText}}
+#ko:checked ~ .options [for="ko"]{background:var(--accent);color:var(--paper);font-weight:800;outline:2px solid transparent;outline-offset:-2px}
+#ko:focus-visible ~ .options [for="ko"]{outline:3px solid var(--violet);outline-offset:2px}
+#ko:checked ~ .ko{display:block}
+@media(forced-colors:active){#ko:checked ~ .options [for="ko"]{background:Highlight;color:HighlightText}}
+#en:checked ~ .options [for="en"]{background:var(--accent);color:var(--paper);font-weight:800;outline:2px solid transparent;outline-offset:-2px}
+#en:focus-visible ~ .options [for="en"]{outline:3px solid var(--violet);outline-offset:2px}
+#en:checked ~ .en{display:block}
+@media(forced-colors:active){#en:checked ~ .options [for="en"]{background:Highlight;color:HighlightText}}
+#ja:checked ~ .options [for="ja"]{background:var(--accent);color:var(--paper);font-weight:800;outline:2px solid transparent;outline-offset:-2px}
+#ja:focus-visible ~ .options [for="ja"]{outline:3px solid var(--violet);outline-offset:2px}
+#ja:checked ~ .ja{display:block}
+@media(forced-colors:active){#ja:checked ~ .options [for="ja"]{background:Highlight;color:HighlightText}}
+#zh:checked ~ .options [for="zh"]{background:var(--accent);color:var(--paper);font-weight:800;outline:2px solid transparent;outline-offset:-2px}
+#zh:focus-visible ~ .options [for="zh"]{outline:3px solid var(--violet);outline-offset:2px}
+#zh:checked ~ .zh{display:block}
+@media(forced-colors:active){#zh:checked ~ .options [for="zh"]{background:Highlight;color:HighlightText}}
+.by-button{margin:12px 0 0}
+.by-button dt{color:var(--accent);font-weight:700;line-height:1.4}
+.by-button dd{margin:4px 0 0}
+.by-button dd+dt{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
 </style>
 </head>
 <body>
-<div class="bar" aria-hidden="true"></div>
-<div class="wrap">
-
-<a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF5C7A" d="M12 20.5s-7.2-4.4-9.3-8.8C1.2 8.4 3.2 4.5 6.9 4.5c2.1 0 3.6 1.2 4.4 2.5.3.5 1.1.5 1.4 0 .8-1.3 2.3-2.5 4.4-2.5 3.7 0 5.7 3.9 4.2 7.2-2.1 4.4-9.3 8.8-9.3 8.8z"/></svg>픽온러브 <small>PICKON LOVE</small></a>
-
-<nav class="pages" aria-label="안내 페이지">
-  <a href="index.html">고객센터</a>
-  <a href="privacy.html">개인정보처리방침</a>
-  <a href="terms.html">이용약관</a>
-  <a href="delete-account.html">계정 삭제</a>
-  <a href="child-safety.html">아동 안전 기준</a>
-</nav>
-
 <main>
-<h1>이메일 확인이 끝났어요</h1>
-<p class="meta">픽온러브 (PICKON LOVE)</p>
-
-<div class="key">
-  <p><strong>이제 픽온러브 앱으로 돌아가 가입한 이메일과 비밀번호로 로그인해 주세요.</strong></p>
+<div class="bar"><div class="brand"><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="21" fill="#ff5c7a"/><rect x="7" y="20.5" width="58" height="31" rx="15.5" fill="#fff"/><path fill="#d6335e" d="M49.5 45C46 42 39.7 38 39.7 33.2a5.36 5.36 0 0 1 9.8-3 5.36 5.36 0 0 1 9.8 3C59.3 38 53 42 49.5 45Z"/></svg>픽온러브</div><small lang="en">PICKON LOVE</small></div>
+<fieldset>
+<legend class="hide">언어 선택 · Language · 言語 · 語言</legend>
+<input type="radio" class="lang" id="ko" lang="ko" name="language" value="ko" checked>
+<input type="radio" class="lang" id="en" lang="en" name="language" value="en">
+<input type="radio" class="lang" id="ja" lang="ja" name="language" value="ja">
+<input type="radio" class="lang" id="zh" lang="zh-Hant" name="language" value="zh">
+<div class="options">
+<label lang="ko" for="ko">한국어</label>
+<label lang="en" for="en" id="english">English</label>
+<label lang="ja" for="ja">日本語</label>
+<label lang="zh-Hant" for="zh">繁體中文</label>
 </div>
-<a class="cta" href="pickonlove://login-callback">픽온러브 앱 열기</a>
-<p class="sub">휴대폰에서 눌러 주세요. 열리지 않으면 홈 화면에서 픽온러브를 직접 열어 주세요. 앱이 없다면 <a href="app.html">앱 받기</a>로 가요.</p>
-
-<h2>로그인이 안 되나요?</h2>
-<ul>
-  <li>확인 링크는 한 번만, 정해진 시간 안에만 쓸 수 있어요. 오래된 메일의 링크라면 앱 로그인 화면에서 다시 시도하면 새 확인 메일을 받을 수 있어요.</li>
-  <li>메일이 안 보이면 스팸함도 확인해 주세요. 보내는 사람은 <strong>픽온러브</strong>예요.</li>
-  <li>그래도 안 되면 <a href="index.html">고객센터</a>로 알려 주세요.</li>
-</ul>
-
-<p>이 메일을 요청한 적이 없다면 아무것도 하지 않아도 돼요.</p>
-
-<h2 id="english">English</h2>
-<p>Your email address is confirmed. Please go back to the PICKON LOVE app and sign in with your email and password. If the link has expired, sign in again in the app to get a new confirmation email.</p>
+<article lang="ko" class="ko">
+<div class="hero">
+<p class="kicker"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 14 21 2a5 5 0 0 1 6 0l17 12v17a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="#ce496f"/><rect x="9" y="5" width="30" height="22" rx="4" fill="white"/><path d="M24 21c-4-3-10-7-6-11 2-2 5-1 6 1 1-2 4-3 6-1 4 4-2 8-6 11" fill="#d6335e"/><path d="M4 14 24 26 44 14v17a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="#ff97ad"/><path d="m6 34 16-12q2-1 4 0l16 12" fill="#ffbdca"/></svg>이메일 확인</p>
+<h1>앱에서 가입을 이어 가세요</h1>
+<p>가입을 시작한 기기에서 이메일 확인 결과를 볼 수 있어요.</p>
+<a class="launch" href="pickonlove://login-callback" rel="noreferrer">픽온러브 앱 열기<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+<p class="manual">열리지 않으면 홈 화면에서 픽온러브를 직접 열어 주세요.</p>
+<a class="install" href="app.html" rel="noreferrer">앱이 없다면 설치 안내 보기<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+</div>
+<div class="routes">
+<section><h2><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="4"/><path d="M10 18h4"/></svg>앱에 어떤 버튼이 보이나요?</h2>
+<dl class="by-button"><dt><strong>로그인하러 가기</strong></dt><dd>누른 뒤 가입한 이메일과 비밀번호로 로그인하세요.</dd><dt><strong>확인했어요</strong></dt><dd>확인 창이 남아 있으면 눌러 주세요. 이미 다음 화면이 열렸다면 그대로 진행하세요.</dd></dl></section>
+<section><h2><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12m-5-5 5 5-5 5"/></svg>첫 화면으로 돌아왔다면</h2><p>오른쪽 위 ‘<strong>로그인</strong>’을 누른 뒤 가입할 때 쓴 이메일과 비밀번호를 입력하세요.</p></section>
+</div>
+<div class="help">
+<details><summary>이메일 확인이 계속 필요한가요?</summary>
+<p>가장 최근에 받은 픽온러브 메일을 확인하세요. 받은편지함에 없다면 스팸함도 확인해 주세요.</p><p>가입 창에 ‘<strong>메일 다시 받기</strong>’가 보이면 대기 시간이 끝난 뒤 누르세요. 로그인 중 인증 안내가 뜨면 ‘<strong>인증 메일 다시 보내기</strong>’를 누르세요.</p><p>가입 창에 ‘<strong>이메일 주소 고치기</strong>’가 있으면 잘못 입력한 주소를 수정할 수 있어요.</p></details>
+<details><summary>프로필은 어떻게 만드나요?</summary><p>얼굴이 잘 보이는 내 사진을 한 장 이상 준비하세요. 닉네임, 생년월일, 성별, 지역 등 앱에서 표시한 필수 항목을 채우고 ‘<strong>프로필 완성하기</strong>’를 누르세요.</p><p>심사 중이라는 안내가 보이면 앱에서 결과를 기다려 주세요. 사진을 바꿔 달라는 안내가 나오면 해당 사진을 먼저 확인하세요.</p></details>
+</div>
+<p class="note">직접 요청한 메일이 아니라면 이 창을 닫아 주세요.</p>
+<a href="index.html">고객센터</a>
+<nav aria-label="고객센터">
+<a href="privacy.html">개인정보처리방침</a>
+<a href="terms.html">이용약관</a>
+<a href="delete-account.html">계정 삭제</a>
+<a href="child-safety.html">아동 안전 기준</a>
+</nav>
+</article>
+<article lang="en" class="en">
+<div class="hero">
+<p class="kicker"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 14 21 2a5 5 0 0 1 6 0l17 12v17a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="#ce496f"/><rect x="9" y="5" width="30" height="22" rx="4" fill="white"/><path d="M24 21c-4-3-10-7-6-11 2-2 5-1 6 1 1-2 4-3 6-1 4 4-2 8-6 11" fill="#d6335e"/><path d="M4 14 24 26 44 14v17a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="#ff97ad"/><path d="m6 34 16-12q2-1 4 0l16 12" fill="#ffbdca"/></svg>Email verification</p>
+<h1>Continue in the app</h1>
+<p>Check your email verification status on the device where you started signing up.</p>
+<a class="launch" href="pickonlove://login-callback" rel="noreferrer">Open PICKON LOVE<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+<p class="manual">If the button doesn’t work, open the app from your home screen.</p>
+<a class="install" href="app.html" rel="noreferrer">Need the app? Get it here<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+</div>
+<div class="routes">
+<section><h2><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="4"/><path d="M10 18h4"/></svg>Which button do you see in the app?</h2>
+<dl class="by-button"><dt><strong>Go to login</strong></dt><dd>Tap it and sign in with the email and password you used to sign up.</dd><dt><strong>I’ve confirmed</strong></dt><dd>Tap it if the prompt is still open. If the app has moved on, continue there.</dd></dl></section>
+<section><h2><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12m-5-5 5 5-5 5"/></svg>If you closed the app</h2><p>Tap “<strong>Log in</strong>” on the welcome screen. Enter the email and password you used to sign up.</p></section>
+</div>
+<div class="help">
+<details><summary>Still asked to confirm your email?</summary>
+<p>Open the latest email from PICKON LOVE. Check your spam folder if you can’t find it.</p><p>If you see “<strong>Send again</strong>” during sign-up, wait for the countdown to finish and tap it. If asked to confirm your email at login, tap “<strong>Resend verification email</strong>”.</p><p>If you see “<strong>Change email address</strong>” on the sign-up screen, use it to correct a typo.</p></details>
+<details><summary>What do I need for my profile?</summary><p>Choose at least one photo that clearly shows your face. Fill in the required fields, including your nickname, date of birth, gender and area. Tap “<strong>Finish profile</strong>”.</p><p>If your profile is under review, check the app for the result. If you’re asked to update your photo, do that first.</p></details>
+</div>
+<p class="note">If you didn’t request this email, close this page.</p>
+<a href="index.html">Help center (Korean)</a>
+<nav aria-label="Help center (Korean)">
+<a href="privacy.html">Privacy (Korean)</a>
+<a href="terms.html">Terms (Korean)</a>
+<a href="delete-account.html">Delete account (Korean)</a>
+<a href="child-safety.html">Child safety (Korean)</a>
+</nav>
+</article>
+<article lang="ja" class="ja">
+<div class="hero">
+<p class="kicker"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 14 21 2a5 5 0 0 1 6 0l17 12v17a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="#ce496f"/><rect x="9" y="5" width="30" height="22" rx="4" fill="white"/><path d="M24 21c-4-3-10-7-6-11 2-2 5-1 6 1 1-2 4-3 6-1 4 4-2 8-6 11" fill="#d6335e"/><path d="M4 14 24 26 44 14v17a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="#ff97ad"/><path d="m6 34 16-12q2-1 4 0l16 12" fill="#ffbdca"/></svg>メール認証</p>
+<h1>アプリで登録を続ける</h1>
+<p>登録を始めた端末でメール認証の結果を確認できます。</p>
+<a class="launch" href="pickonlove://login-callback" rel="noreferrer">PICKON LOVEを開く<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+<p class="manual">開かない場合は、ホーム画面からアプリを開いてください。</p>
+<a class="install" href="app.html" rel="noreferrer">アプリの入手方法<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+</div>
+<div class="routes">
+<section><h2><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="4"/><path d="M10 18h4"/></svg>アプリに表示されているボタンは？</h2>
+<dl class="by-button"><dt><strong>ログイン画面へ</strong></dt><dd>タップして、登録時のメールアドレスとパスワードでログインしてください。</dd><dt><strong>確認しました</strong></dt><dd>確認画面が残っていたらタップしてください。すでに次の画面に進んでいれば、そのまま続けてください。</dd></dl></section>
+<section><h2><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12m-5-5 5 5-5 5"/></svg>アプリを閉じた場合</h2><p>最初の画面で「<strong>ログイン</strong>」をタップし、登録に使ったメールアドレスとパスワードを入力してください。</p></section>
+</div>
+<div class="help">
+<details><summary>もう一度メール認証を求められたら</summary>
+<p>PICKON LOVEから届いた最新のメールを開いてください。見つからない場合は迷惑メールフォルダもご確認ください。</p><p>登録画面に「<strong>メールを再送する</strong>」が表示されたら、カウントダウンが終わってからタップしてください。ログイン時にメール認証を求められたら「<strong>認証メールを再送</strong>」をタップしてください。</p><p>登録画面に「<strong>メールアドレスを直す</strong>」があれば、入力したアドレスを修正できます。</p></details>
+<details><summary>プロフィールに必要なものは？</summary><p>ご自身の顔がはっきり写った写真を1枚以上用意します。ニックネーム、生年月日、性別、地域などの必須項目を入力して、「<strong>プロフィールを完成</strong>」をタップしてください。</p><p>審査中と表示された場合は、アプリで結果をお待ちください。写真を変更するよう案内があれば、先に対応してください。</p></details>
+</div>
+<p class="note">このメールに心当たりがない場合は、このページを閉じてください。</p>
+<a href="index.html">ヘルプ（韓国語）</a>
+<nav aria-label="ヘルプ（韓国語）">
+<a href="privacy.html">プライバシー（韓国語）</a>
+<a href="terms.html">利用規約（韓国語）</a>
+<a href="delete-account.html">アカウントの削除（韓国語）</a>
+<a href="child-safety.html">児童の安全（韓国語）</a>
+</nav>
+</article>
+<article lang="zh-Hant" class="zh">
+<div class="hero">
+<p class="kicker"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 14 21 2a5 5 0 0 1 6 0l17 12v17a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="#ce496f"/><rect x="9" y="5" width="30" height="22" rx="4" fill="white"/><path d="M24 21c-4-3-10-7-6-11 2-2 5-1 6 1 1-2 4-3 6-1 4 4-2 8-6 11" fill="#d6335e"/><path d="M4 14 24 26 44 14v17a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="#ff97ad"/><path d="m6 34 16-12q2-1 4 0l16 12" fill="#ffbdca"/></svg>電子信箱驗證</p>
+<h1>回到 App 繼續註冊</h1>
+<p>請在開始註冊的裝置上查看信箱驗證結果。</p>
+<a class="launch" href="pickonlove://login-callback" rel="noreferrer">開啟 PICKON LOVE<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+<p class="manual">若無法開啟，請從主畫面直接開啟 App。</p>
+<a class="install" href="app.html" rel="noreferrer">還沒安裝？查看下載方式<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+</div>
+<div class="routes">
+<section><h2><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="4"/><path d="M10 18h4"/></svg>你在 App 裡看到哪個按鈕？</h2>
+<dl class="by-button"><dt><strong>前往登入</strong></dt><dd>點選後，使用註冊時的電子郵件地址和密碼登入。</dd><dt><strong>我已確認</strong></dt><dd>如果驗證視窗還開著，請點選此按鈕。如果已進入下一個畫面，請直接繼續。</dd></dl></section>
+<section><h2><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12m-5-5 5 5-5 5"/></svg>如果已關閉應用程式</h2><p>請在起始畫面點選「<strong>登入</strong>」，輸入註冊時使用的電子郵件地址和密碼。</p></section>
+</div>
+<div class="help">
+<details><summary>仍然出現驗證提示嗎？</summary>
+<p>請開啟 PICKON LOVE 最新一封郵件。找不到郵件時，也請查看垃圾郵件匣。</p><p>若註冊畫面顯示「<strong>重新寄送郵件</strong>」，請在倒數結束後點選。登入時若出現驗證提示，請點選「<strong>重寄驗證信</strong>」。</p><p>註冊畫面若顯示「<strong>修改電子郵件地址</strong>」，即可修正輸入錯誤的地址。</p></details>
+<details><summary>建立個人檔案需要準備什麼？</summary><p>請準備至少一張清楚露出自己臉部的照片，填寫暱稱、出生日期、性別、地區等必填欄位，再點選「<strong>完成個人檔案</strong>」。</p><p>如果顯示審核中，請在應用程式內等候結果。若收到補交照片的提示，請先依照指示更新照片。</p></details>
+</div>
+<p class="note">如果您沒有要求這封郵件，請關閉此頁面。</p>
+<a href="index.html">客服中心（韓文）</a>
+<nav aria-label="客服中心（韓文）">
+<a href="privacy.html">隱私權政策（韓文）</a>
+<a href="terms.html">使用條款（韓文）</a>
+<a href="delete-account.html">刪除帳號（韓文）</a>
+<a href="child-safety.html">兒童安全（韓文）</a>
+</nav>
+</article>
+</fieldset>
 </main>
-
-</div>
 </body>
 </html>
