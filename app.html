@@ -35,17 +35,21 @@ a{color:var(--wine);text-underline-offset:.25em}a,summary{touch-action:manipulat
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 [hidden]{display:none!important}
 main{max-width:520px;margin:auto;padding:var(--md) var(--screen) max(env(safe-area-inset-bottom),var(--lg))}
-header,.mark,.eyebrow,.btn,.brandline,summary,footer{display:flex;align-items:center;gap:var(--sm)}
+header,.mark,.btn,summary,footer{display:flex;align-items:center;gap:var(--sm)}
 header,footer,summary{justify-content:space-between}
 .mark{font-size:1.125rem;font-weight:900;letter-spacing:-.075em}
 .mark svg{color:var(--brand);width:27px;height:27px;flex-shrink:0}
 .age{font-size:var(--small);color:var(--sub);font-weight:600}
-.intro{margin:var(--lg) 0 var(--screen);position:relative;background:linear-gradient(120deg,#fff3ec,#fff1f3 62%,#f0eafa);border-radius:var(--lg);overflow:hidden;isolation:isolate}
-.illustration{position:absolute;inset:auto 0 0 0;width:100%;z-index:-1}
-.scene{padding:var(--md) var(--screen) clamp(72px,22vw,112px)}
-.eyebrow{font-size:var(--small);font-weight:700;color:var(--wine)}
-h1{margin-top:var(--xs);font-size:1.5rem}
-.brandline{color:var(--ink);font-size:1.0625rem;font-weight:700;margin:0 0 var(--md)}
+h1{margin:var(--md) 0 0;font-size:1.5rem}
+.lead{margin-top:var(--xs);color:var(--sub)}
+.shots{display:flex;gap:10px;overflow-x:auto;margin:var(--md) calc(var(--screen)*-1) 0;padding:0 var(--screen) var(--xs);scroll-snap-type:x proximity;scroll-padding:var(--screen);-webkit-overflow-scrolling:touch}
+.shots img{flex:none;width:128px;height:auto;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start}
+.note{font-size:var(--small);color:var(--sub);margin:var(--xs) 0 var(--screen)}
+.hint{font-size:var(--small);color:var(--sub);margin:6px var(--xs) 0}
+.done{background:var(--soft)}
+.news{background:var(--lilac);border-radius:var(--md);padding:var(--md)}
+.news h2{color:var(--violet);font-size:1rem;margin-bottom:var(--xs)}
+.news .btn{min-height:var(--touch);color:var(--violet);border-color:#c9bfee}
 p{color:var(--ink)}
 section{margin:0 0 var(--screen)}
 h2{font-size:1.0625rem;margin-bottom:var(--sm)}
@@ -68,14 +72,13 @@ li::before{content:counter(item);position:absolute;left:0;top:0;color:var(--wine
 li strong{display:block;margin-bottom:var(--xs)}
 footer{flex-wrap:wrap;border-top:1px solid var(--line);font-size:var(--small);color:var(--sub);gap:0 var(--gap)}
 footer a{display:inline-flex;min-height:var(--touch);align-items:center;color:var(--sub)}
-@media(max-width:359px){main{padding:var(--gap) var(--md)}.intro{margin:var(--md) 0}.scene{padding:var(--gap) var(--md) 70px}.btn{padding-inline:var(--sm)}}
+@media(max-width:359px){main{padding:var(--gap) var(--md)}.shots{margin-inline:calc(var(--md)*-1);padding-inline:var(--md)}.btn{padding-inline:var(--sm)}}
 @media(min-width:720px) and (min-width:46rem){
  body{background:var(--wash)}
  main{max-width:1000px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--xl) var(--touch);padding:var(--xl);align-items:start}
- header{grid-column:1/-1}.intro{margin:0}.scene{padding:var(--xl) var(--lg) max(130px,16vw)}
- h1{font-size:1.875rem}.panel{padding:var(--lg);background:white;border-radius:var(--lg);box-shadow:0 8px 28px #38294d08}.hero{position:sticky;top:var(--xl)}.intro{margin-top:var(--lg)}.brandline{font-size:1.375rem}
+ header{grid-column:1/-1}
+ h1{font-size:1.875rem;margin-top:var(--lg)}.shots{margin-inline:0;padding-inline:0;flex-wrap:wrap;gap:14px}.shots img{width:calc(50% - 7px)}.panel{padding:var(--lg);background:white;border-radius:var(--lg);box-shadow:0 8px 28px #38294d08}.hero{position:sticky;top:var(--xl)}
 }
-@media(min-width:1150px){.scene{padding-bottom:184px}}
 @media(forced-colors:active){.btn{border:2px solid LinkText}}
 #guide,#resume{word-break:keep-all;overflow-wrap:anywhere}
 .mail-choices{margin:var(--sm) 0 0;background:var(--soft);border-radius:14px;padding:var(--md)}
@@ -97,36 +100,32 @@ details{scroll-margin-top:var(--gap)}
 <body>
 <main>
 <header><div class="mark"><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="20.88" fill="currentColor"/><rect x="7" y="20.5" width="58" height="31" rx="15.5" fill="white"/><path fill="var(--action)" d="M49.5 45C46 42 39.7 38 39.7 33.2a5.36 5.36 0 0 1 9.8-3 5.36 5.36 0 0 1 9.8 3C59.3 38 53 42 49.5 45Z"/></svg>픽온러브</div><span class="age">만 19세 이상</span></header>
-<div class="hero"><div class="intro"><div class="scene"><p class="eyebrow">가치관 질문 예시</p><h1>쉬는 날 오전 9시엔?</h1></div>
-<svg class="illustration" viewBox="0 0 360 100" aria-hidden="true">
-<defs>
-<linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ffb580"/><stop offset="1" stop-color="#ffe6b7"/></linearGradient>
-<linearGradient id="front"><stop stop-color="#a997d9"/><stop offset="1" stop-color="#d3bcf6"/></linearGradient>
-</defs>
-<circle cx="259" cy="55" r="40" fill="#fff7dc" opacity=".72"/>
-<circle cx="259" cy="55" r="31" fill="url(#dawn)"/>
-<path fill="white" d="M271 48c3-7 8-10 15-8 5-13 24-12 27 1 6-3 15 0 18 7zM23 65c5-9 13-9 17-8 6-14 21-11 25-4 4-1 12 0 15 8 5-2 10-1 14 4z"/>
-<path d="M0 78Q70 62 138 69T254 61Q319 28 360 53V100H0" fill="#ffc9b7"/>
-<path d="M0 75C77 47 164 105 239 76S337 59 360 67V100H0" fill="#f5a3b3"/>
-<path d="M173 100Q253 48 360 63V100" fill="#decffb"/>
-<path d="M0 83C76 55 160 78 219 93Q283 106 360 78V100H0" fill="url(#front)"/>
-<g fill="none" stroke="#bb5575" stroke-linecap="round" stroke-width="1.7">
-<path d="M169 47q5-1 8 4 0-6 7-8M186 34q4 0 7 4 1-5 5-6"/>
-</g>
-<path d="M105 50c-7-7-16 2-10 8l10 9 10-9c6-6-3-15-10-8" fill="#ff5c7a"/>
-<path d="M102 71l3 3 3-3M105 74v5" fill="none" stroke="#a34871" stroke-width="1.7" stroke-linecap="round"/>
-</svg>
-</div></div>
+<div class="hero">
+<h1>사진보다 생각이 먼저인 소개팅</h1>
+<p class="lead">매일 저녁 6시에 몇 분만 소개해 드려요. 첫마디가 어려우면 질문 카드에서 골라 보내도 돼요.</p>
+<div class="shots" role="region" aria-label="앱 화면 예시" tabindex="0">
+<img src="img/app_1.jpg" width="480" height="1040" alt="첫 화면. 마음이 닿는 가치관 소개팅">
+<img src="img/app_2.jpg" width="480" height="1040" alt="매일 저녁 6시에 새로 소개되는 네 사람의 예시 화면">
+<img src="img/app_3.jpg" width="480" height="1040" alt="가치관 질문에 내 답과 괜찮은 상대 답을 고르는 화면">
+<img src="img/app_4.jpg" width="480" height="1040" alt="서로 좋아요를 눌러 매칭된 화면. 첫마디를 골라 보낼 수 있어요">
+</div>
+<p class="note">화면 속 인물과 정보는 예시예요(AI로 만든 사진).</p>
+</div>
 <div class="panel">
-<p class="brandline">가치관 질문으로 시작하는 소개팅</p>
 <section id="apple-device" aria-label="아이폰과 아이패드"><p class="platform">아이폰 · 아이패드</p>
 <a class="btn primary" id="ios" href="https://apps.apple.com/kr/app/id6845802739">App Store에서 받기 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></section>
-<section id="android" aria-label="안드로이드"><h2 id="android-title">안드로이드 비공개 테스트</h2>
-<div id="beta"><p>그룹에 가입한 뒤 이 화면으로 돌아와 같은 구글 계정으로 테스트에 참여해 주세요.</p>
+<section id="android" aria-label="안드로이드"><h2 id="android-title">안드로이드에서 먼저 써 보기</h2>
+<div id="beta"><p>정식 공개 전 테스트 기간이라 플레이스토어 검색에는 아직 안 나와요. 대신 아래 버튼 세 개를 차례로 누르면 지금 무료로 설치할 수 있어요.</p>
 <p id="webview" hidden class="inapp">구글 로그인이 안 되면 상단 메뉴에서 외부 브라우저로 열어 주세요.</p>
-<a class="btn" id="grp" target="_blank" rel="noopener noreferrer" href="https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fpickonlove-beta">① 테스트 그룹 열기 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-<a class="btn" id="ply" target="_blank" rel="noopener noreferrer" href="https://play.google.com/apps/testing/com.pickonlove.app">② Google Play 테스트 참여 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<p class="small" id="return-note">이미 그룹에 가입했다면 ②부터 시작하세요. 참여를 마친 뒤 Google Play에서 설치할 수 있어요.</p></section>
+<a class="btn" id="grp" target="_blank" rel="noopener noreferrer" href="https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fpickonlove-beta">① 구글 그룹 가입하기 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<p class="hint">‘그룹 가입’을 누른 뒤 이 화면으로 돌아오세요. 구글 계정 주소는 운영자만 볼 수 있어요.</p>
+<a class="btn" id="join" target="_blank" rel="noopener noreferrer" href="https://play.google.com/apps/testing/com.pickonlove.app">② 테스트 참여하기 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<p class="hint">①과 같은 구글 계정으로 참여 버튼을 눌러 주세요.</p></div>
+<a class="btn" id="ply" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.pickonlove.app">③ Google Play에서 설치하기 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<p class="hint" id="return-note">‘찾을 수 없음’이 뜨면 ①②를 같은 계정으로 했는지 보고, 잠시 뒤 다시 눌러 주세요.</p></section>
+<section class="news" id="news" hidden><h2>나중에 받고 싶다면</h2>
+<p>안드로이드 정식 공개 소식을 인스타그램에 올릴게요.</p>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/pickonlove.app/">인스타그램에서 소식 보기 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></section>
 <details id="guide"><summary>설치 후 가입하는 방법</summary>
 <p class="choose">가입한 적이 있다면 처음에 쓴 방법으로 ‘로그인’해 주세요.</p>
 <section class="social-intro" aria-labelledby="social-start">
@@ -167,28 +166,42 @@ details{scroll-margin-top:var(--gap)}
 <script>
 (function(){
 "use strict";
+const released=false; // 일반 계정으로 공개 설치를 확인한 뒤 go.html과 함께 true로 바꿉니다.
 const get=id=>document.getElementById(id);
 const ua=navigator.userAgent||"";
 const device=/android/i.test(ua)?"android":/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"pc";
 const embedded=/Instagram|FBAN|FBAV|KAKAOTALK|NAVER|Line\/|; wv\)/i.test(ua);
-const ios=get("apple-device"), android=get("android"), apple=get("ios"), play=get("ply");
+const ios=get("apple-device"), android=get("android"), apple=get("ios"), join=get("join"), play=get("ply");
 if(device!=="pc"){
   get("other").appendChild(device==="ios"?android:ios);
   get("other").hidden=false;
 }
-get("webview").hidden=!(device==="android"&&embedded);
+get("webview").hidden=released||!(device==="android"&&embedded);
 // 다른 기기나 PC에서 두 설치 방법을 한꺼번에 열어도 강조하는 버튼은 하나로 둡니다.
 const mainAndroid=device==="android";
 apple.classList.toggle("primary",!mainAndroid);
 get("grp").classList.toggle("primary",mainAndroid);
+if(released){
+  for(const id of ["beta","return-note","google-help","news"])get(id).hidden=true;
+  get("android-title").textContent="안드로이드";
+  play.firstChild.nodeValue="Google Play에서 받기 ";
+  play.classList.toggle("primary",mainAndroid);
+}else{
+  get("news").hidden=!mainAndroid;
+  // 누른 단계 다음 버튼을 강조해, 돌아왔을 때 어디까지 했는지 알 수 있게 합니다. 기록은 남기지 않습니다.
+  const steps=[get("grp"),join,play];
+  steps.forEach((a,n)=>a.addEventListener("click",()=>{
+    if(!mainAndroid||n===2)return;
+    steps.forEach((b,m)=>{b.classList.toggle("primary",m===n+1);b.classList.toggle("done",m<=n);});
+  }));
+}
 // 앱 안 브라우저에서만 기존 크롬 열기와 일반 주소 대체 경로를 유지합니다.
 if(mainAndroid&&embedded){
   const toChrome=(a,url)=>{
     a.removeAttribute("target");
     a.href="intent://"+url.replace(/^https:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(url)+";end";
   };
-  toChrome(get("grp"),"https://groups.google.com/g/pickonlove-beta");
-  toChrome(play,play.href);
+  for(const a of [get("grp"),join,play])toChrome(a,a.href);
 }
 // 안내 주소를 직접 연 경우에만 펼칩니다. 설치나 인증을 실행하지 않습니다.
 const showGuide=()=>{
