@@ -1585,6 +1585,27 @@
       return section;
     }
 
+    const copyRow = element("div", "copy-row");
+
+    copyRow.append(
+      button(
+        "결과 링크 복사",
+        "btn outline",
+        event => copyLink(
+          resultUrl(code),
+          event.currentTarget
+        )
+      ),
+      button(
+        "궁합 링크 복사",
+        "btn outline",
+        event => copyLink(
+          inviteUrl(code),
+          event.currentTarget
+        )
+      )
+    );
+
     section.append(
       element(
         "p",
@@ -1602,14 +1623,6 @@
         )
       ),
       button(
-        "결과 링크 복사",
-        "btn outline",
-        event => copyLink(
-          resultUrl(code),
-          event.currentTarget
-        )
-      ),
-      button(
         "친구랑 궁합 보기",
         "btn secondary",
         event => shareLink(
@@ -1619,14 +1632,7 @@
           event.currentTarget
         )
       ),
-      button(
-        "친구 궁합 링크 복사",
-        "btn outline",
-        event => copyLink(
-          inviteUrl(code),
-          event.currentTarget
-        )
-      ),
+      copyRow,
       element(
         "p",
         "small muted center",
@@ -1764,7 +1770,7 @@
       element(
         "p",
         "muted",
-        "연락하는 방식부터 함께 보내는 주말까지. 픽온러브에서 서로의 가치관을 알아보세요."
+        "픽온러브는 매일 저녁 6시에 몇 분만 소개해 드려요. 첫마디가 어려우면 질문 카드에서 골라 보내도 돼요."
       )
     );
 
@@ -1806,25 +1812,38 @@
 
     screen.append(resultCard(code, shared));
 
-    // 친구가 공유한 결과에는 내 성격 유형을 덧붙이지 않습니다.
-    if (!shared) {
-      screen.append(renderMbtiSection(code));
-    }
-
     if (validCode(friendCode)) {
       screen.append(
         renderComparison(code, friendCode)
       );
     }
 
+    screen.append(renderShareActions(code, shared));
+
+    // 내 결과를 본 사람에게는 공유 바로 아래에서 앱을 안내합니다(맨 아래까지 내리지 않아도 보이게).
+    // 친구가 공유한 결과에는 내 성격 유형을 덧붙이지 않고, 테스트를 먼저 권한 뒤 앱은 아래에서 안내합니다.
+    if (!shared) {
+      screen.append(
+        renderAppLink(code),
+        renderMbtiSection(code)
+      );
+    }
+
     screen.append(
-      renderShareActions(code, shared),
       renderAxes(code),
       renderDetails(code),
       renderMatches(code),
-      renderGame(code),
-      renderAppLink(code)
+      renderGame(code)
     );
+
+    if (shared) {
+      screen.append(renderAppLink(code));
+    } else {
+      const again = element("a", "btn secondary", "픽온러브 앱 받기");
+      again.setAttribute("href", "app.html");
+      again.setAttribute("referrerpolicy", "no-referrer");
+      screen.append(again);
+    }
 
     if (shared) {
       screen.append(
