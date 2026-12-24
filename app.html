@@ -166,7 +166,7 @@ details{scroll-margin-top:var(--gap)}
 <script>
 (function(){
 "use strict";
-const released=false; // 일반 계정으로 공개 설치를 확인한 뒤 go.html과 함께 true로 바꿉니다.
+const released=true; // 안드로이드 정식 공개 뒤의 화면입니다. app.html과 go.html을 함께 바꿉니다.
 const get=id=>document.getElementById(id);
 const ua=navigator.userAgent||"";
 const device=/android/i.test(ua)?"android":/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"pc";
@@ -186,6 +186,8 @@ if(released){
   get("android-title").textContent="안드로이드";
   play.firstChild.nodeValue="Google Play에서 받기 ";
   play.classList.toggle("primary",mainAndroid);
+  // 어디서 온 설치인지 구글플레이 통계에서만 볼 수 있게 이름표를 붙입니다. 홈페이지에는 기록하지 않습니다.
+  play.href+="&referrer="+encodeURIComponent("utm_source=home&utm_medium=web");
 }else{
   get("news").hidden=!mainAndroid;
   // 누른 단계 다음 버튼을 강조해, 돌아왔을 때 어디까지 했는지 알 수 있게 합니다. 기록은 남기지 않습니다.
@@ -195,8 +197,15 @@ if(released){
     steps.forEach((b,m)=>{b.classList.toggle("primary",m===n+1);b.classList.toggle("done",m<=n);});
   }));
 }
-// 앱 안 브라우저에서만 기존 크롬 열기와 일반 주소 대체 경로를 유지합니다.
-if(mainAndroid&&embedded){
+// 앱 안 브라우저: 공개 전에는 구글 로그인 때문에 크롬으로, 공개 뒤에는 플레이스토어 앱으로 바로 엽니다. 안 되면 일반 주소로 엽니다.
+if(mainAndroid&&embedded&&released){
+  const toStore=a=>{
+    const url=a.href, query=new URL(url).search;
+    a.removeAttribute("target");
+    a.href="intent://details"+query+"#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url="+encodeURIComponent(url)+";end";
+  };
+  toStore(play);
+}else if(mainAndroid&&embedded){
   const toChrome=(a,url)=>{
     a.removeAttribute("target");
     a.href="intent://"+url.replace(/^https:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(url)+";end";

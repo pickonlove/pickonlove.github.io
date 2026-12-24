@@ -166,7 +166,7 @@ details{scroll-margin-top:var(--gap)}
 <script>
 (function(){
 "use strict";
-const released=false; // 일반 계정으로 공개 설치를 확인한 뒤에만 변경합니다.
+const released=true; // 안드로이드 정식 공개 뒤의 화면입니다. app.html과 go.html을 함께 바꿉니다.
 const get=id=>document.getElementById(id);
 const ua=navigator.userAgent||"";
 const device=/android/i.test(ua)?"android":/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":"pc";
@@ -208,8 +208,15 @@ for(const a of [apple,join,play]){
     detail:{utm_source:source,device,target:a===apple?"app_store":a===join?"play_test":"play"}
   })));
 }
-// 카카오톡·인스타그램 안에서는 구글 로그인이 막힐 수 있어 크롬으로 엽니다. 크롬이 없으면 원래 주소로 엽니다.
-if(mainAndroid&&embedded){
+// 카카오톡·인스타그램 안: 공개 전에는 구글 로그인이 막힐 수 있어 크롬으로, 공개 뒤에는 플레이스토어 앱으로 바로 엽니다. 안 되면 원래 주소로 엽니다.
+if(mainAndroid&&embedded&&released){
+  const toStore=a=>{
+    const url=a.href, query=new URL(url).search;
+    a.removeAttribute("target");
+    a.href="intent://details"+query+"#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url="+encodeURIComponent(url)+";end";
+  };
+  toStore(play);
+}else if(mainAndroid&&embedded){
   for(const a of [get("grp"),join,play]){
     const url=a.href;
     a.removeAttribute("target");
