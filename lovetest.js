@@ -687,7 +687,16 @@
     return url;
   }
 
+  // 유형마다 제목·그림이 다른 쪽(lt/)입니다. 메신저 미리보기에 내 결과가 보입니다.
+  function cardUrl(kind, code) {
+    return new URL(`lt/${kind}${code}.html`, cleanUrl()).href;
+  }
+
   function resultUrl(code) {
+    if (code.length === 4) {
+      return cardUrl("r", code);
+    }
+
     const url = cleanUrl();
 
     url.hash = `r=${code}`;
@@ -696,6 +705,10 @@
   }
 
   function inviteUrl(code) {
+    if (code.length === 4) {
+      return cardUrl("w", code);
+    }
+
     const url = cleanUrl();
 
     url.searchParams.set("with", code);
