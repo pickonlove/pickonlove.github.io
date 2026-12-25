@@ -400,6 +400,43 @@
       line-height: 1.35;
     }
 
+    /* 앱과 같은 동물 그림이 들어가면 가운데 점은 숨깁니다. */
+    .badge:has(.badge-art)::before,
+    .mini-badge:has(.badge-art)::after {
+      display: none;
+    }
+
+    .badge-art {
+      display: block;
+      width: 92%;
+      height: 92%;
+      object-fit: contain;
+    }
+
+    .result-card .badge {
+      width: 176px;
+      height: 176px;
+    }
+
+    .comparison .mini-badge {
+      width: 84px;
+      height: 84px;
+    }
+
+    .story-box,
+    .story-panel:not([hidden]) {
+      display: grid;
+      gap: 12px;
+    }
+
+    .story-image {
+      display: block;
+      width: min(100%, 270px);
+      height: auto;
+      margin: 0 auto;
+      border-radius: var(--r-md);
+    }
+
     .badge.intro {
       width: 144px;
       height: 144px;
