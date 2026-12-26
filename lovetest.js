@@ -1902,7 +1902,7 @@
   function storeLink(link) {
     const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
       (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-    link.setAttribute("href", ios ? pickonStore("lovetest") : "app.html");
+    link.setAttribute("href", !ios ? "app.html" : window.pickonStore ? window.pickonStore("lovetest") : "https://apps.apple.com/kr/app/id6845802739?pt=129969937&ct=lovetest&mt=8");
     link.setAttribute("referrerpolicy", ios ? "origin" : "no-referrer");
   }
 
