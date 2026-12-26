@@ -667,11 +667,12 @@
 
     badge.setAttribute("aria-hidden", "true");
 
-    if (!small) {
-      badge.append(
-        element("span", "", TYPES[base].name)
-      );
-    }
+    // 앱과 같은 동물 그림입니다. 이름은 바로 옆 글자로 있어 그림은 장식으로 둡니다.
+    const art = element("img", "badge-art");
+
+    art.setAttribute("src", `img/light/${base}.png`);
+    art.setAttribute("alt", "");
+    badge.append(art);
 
     return badge;
   }
@@ -686,7 +687,16 @@
     return url;
   }
 
+  // 유형마다 제목·그림이 다른 쪽(lt/)입니다. 메신저 미리보기에 내 결과가 보입니다.
+  function cardUrl(kind, code) {
+    return new URL(`lt/${kind}${code}.html`, cleanUrl()).href;
+  }
+
   function resultUrl(code) {
+    if (code.length === 4) {
+      return cardUrl("r", code);
+    }
+
     const url = cleanUrl();
 
     url.hash = `r=${code}`;
@@ -695,6 +705,10 @@
   }
 
   function inviteUrl(code) {
+    if (code.length === 4) {
+      return cardUrl("w", code);
+    }
+
     const url = cleanUrl();
 
     url.searchParams.set("with", code);
@@ -1559,6 +1573,133 @@
     return section;
   }
 
+  function storyFileName(code) {
+    return `연애불빛_${TYPES[baseCode(code)].name.replace(" ", "_")}.jpg`;
+  }
+
+  // 화면에 그려진 그림을 파일로 바꿉니다. 서버로 보내지 않습니다.
+  function imageToFile(image, name) {
+    return new Promise((resolve, reject) => {
+      const canvas = document.createElement("canvas");
+
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      canvas.getContext("2d").drawImage(image, 0, 0);
+
+      canvas.toBlob(
+        blob => blob
+          ? resolve(new File([blob], name, { type: "image/jpeg" }))
+          : reject(new Error("그림을 준비하지 못했어요.")),
+        "image/jpeg",
+        0.92
+      );
+    });
+  }
+
+  // 스토리용 세로 그림입니다. 단추를 눌렀을 때만 그림을 불러옵니다.
+  function renderStoryImage(code) {
+    const box = element("div", "story-box");
+    const panel = element("div", "story-panel");
+    let file = null;
+
+    panel.hidden = true;
+
+    const open = button(
+      "스토리에 올릴 그림 받기",
+      "btn outline",
+      () => {
+        if (!panel.hidden) {
+          panel.hidden = true;
+          open.setAttribute("aria-expanded", "false");
+          return;
+        }
+
+        panel.hidden = false;
+        open.setAttribute("aria-expanded", "true");
+
+        if (panel.childElementCount > 0) {
+          return;
+        }
+
+        const image = element("img", "story-image");
+
+        image.setAttribute(
+          "alt",
+          `${resultName(code)} 결과 그림. ${webCopy(code).hook}`
+        );
+        image.setAttribute("width", "1080");
+        image.setAttribute("height", "1920");
+
+        const save = button(
+          "그림 저장·공유하기",
+          "btn primary",
+          () => saveStory()
+        );
+
+        save.disabled = true;
+
+        async function saveStory() {
+          if (
+            file &&
+            typeof navigator.canShare === "function" &&
+            navigator.canShare({ files: [file] })
+          ) {
+            try {
+              await navigator.share({ files: [file] });
+              return;
+            } catch (error) {
+              if (error && error.name === "AbortError") {
+                return;
+              }
+            }
+          }
+
+          const link = element("a");
+
+          link.setAttribute("href", image.getAttribute("src"));
+          link.setAttribute("download", storyFileName(code));
+          link.click();
+
+          announce("저장되지 않으면 그림을 길게 눌러 저장해 주세요.");
+        }
+
+        image.addEventListener("load", async () => {
+          try {
+            file = await imageToFile(image, storyFileName(code));
+          } catch {
+            file = null;
+          }
+
+          save.disabled = false;
+        });
+
+        image.addEventListener("error", () => {
+          announce("그림을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.");
+          panel.replaceChildren();
+          panel.hidden = true;
+          open.setAttribute("aria-expanded", "false");
+        });
+
+        image.setAttribute("src", `img/story/${code}.jpg`);
+
+        panel.append(
+          image,
+          save,
+          element(
+            "p",
+            "small muted center",
+            "저장이 안 되면 그림을 길게 눌러 주세요. 스토리의 링크 스티커에 궁합 링크를 붙이면 친구가 바로 해 볼 수 있어요."
+          )
+        );
+      }
+    );
+
+    open.setAttribute("aria-expanded", "false");
+    box.append(open, panel);
+
+    return box;
+  }
+
   function renderShareActions(code, shared) {
     const section = element("section", "actions");
 
@@ -1607,11 +1748,6 @@
     );
 
     section.append(
-      element(
-        "p",
-        "center muted small",
-        "위 카드를 캡처해서 스토리에도 올려 보세요."
-      ),
       button(
         "내 결과 공유하기",
         "btn primary",
@@ -1632,6 +1768,7 @@
           event.currentTarget
         )
       ),
+      renderStoryImage(code),
       copyRow,
       element(
         "p",
@@ -1761,6 +1898,14 @@
     return section;
   }
 
+  // 아이폰은 앱스토어로 바로, 나머지는 설치 안내 쪽으로 보냄. 결과는 어디에도 보내지 않고, 애플에는 홈페이지 이름과 들어온 채널 이름(인스타 등)만 전함
+  function storeLink(link) {
+    const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    link.setAttribute("href", !ios ? "app.html" : window.pickonStore ? window.pickonStore("lovetest") : "https://apps.apple.com/kr/app/id6845802739?pt=129969937&ct=lovetest&mt=8");
+    link.setAttribute("referrerpolicy", ios ? "origin" : "no-referrer");
+  }
+
   function renderAppLink(code) {
     const box = element("section", "app-box");
 
@@ -1780,8 +1925,7 @@
       "픽온러브 앱 받기"
     );
 
-    link.setAttribute("href", "app.html");
-    link.setAttribute("referrerpolicy", "no-referrer");
+    storeLink(link);
 
     box.append(
       link,
@@ -1840,8 +1984,7 @@
       screen.append(renderAppLink(code));
     } else {
       const again = element("a", "btn secondary", "픽온러브 앱 받기");
-      again.setAttribute("href", "app.html");
-      again.setAttribute("referrerpolicy", "no-referrer");
+      storeLink(again);
       screen.append(again);
     }
 
