@@ -1898,6 +1898,14 @@
     return section;
   }
 
+  // 아이폰은 앱스토어로 바로, 나머지는 설치 안내 쪽으로 보냄. 결과는 어디에도 보내지 않고, 애플에는 홈페이지 이름만 전함
+  function storeLink(link) {
+    const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    link.setAttribute("href", ios ? "https://apps.apple.com/kr/app/id6845802739" : "app.html");
+    link.setAttribute("referrerpolicy", ios ? "origin" : "no-referrer");
+  }
+
   function renderAppLink(code) {
     const box = element("section", "app-box");
 
@@ -1917,8 +1925,7 @@
       "픽온러브 앱 받기"
     );
 
-    link.setAttribute("href", "app.html");
-    link.setAttribute("referrerpolicy", "no-referrer");
+    storeLink(link);
 
     box.append(
       link,
@@ -1977,8 +1984,7 @@
       screen.append(renderAppLink(code));
     } else {
       const again = element("a", "btn secondary", "픽온러브 앱 받기");
-      again.setAttribute("href", "app.html");
-      again.setAttribute("referrerpolicy", "no-referrer");
+      storeLink(again);
       screen.append(again);
     }
 
