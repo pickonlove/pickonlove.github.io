@@ -495,6 +495,8 @@
   let answers = [];
   let current = 0;
   let friendCode = null;
+  // 친구가 돌려보낸 궁합을 여는 중인지(그 친구는 이미 봤으니 또 보내라고 하지 않음)
+  let pairSeen = false;
   let statusTimer = null;
   let lastCopyButton = null;
   let navigationLocked = false;
@@ -716,6 +718,18 @@
     return url.href;
   }
 
+  // 나를 초대한 친구에게 돌려보낼 궁합 주소입니다.
+  // 받은 친구의 화면에서는 친구가 '나', 보낸 내가 '친구'로 보이게 두 코드를 바꿔 넣습니다.
+  function pairUrl(code, friend) {
+    const url = cleanUrl();
+
+    url.searchParams.set("with", code);
+    url.searchParams.set("seen", "1");
+    url.hash = `r=${friend}`;
+
+    return url.href;
+  }
+
   function currentResultUrl(code) {
     const url = cleanUrl();
 
@@ -807,6 +821,7 @@
   });
 
   function startQuiz() {
+    pairSeen = false;
     answers = [];
     current = 0;
     navigationLocked = false;
@@ -1747,33 +1762,57 @@
       )
     );
 
+    // 친구 링크로 들어와 테스트를 마치면, 초대한 친구는 아직 궁합을 못 봤습니다.
+    const paired = validCode(friendCode);
+    const sendBack = paired && !pairSeen;
+
+    if (sendBack) {
+      section.append(
+        button(
+          "친구에게 우리 궁합 보내기",
+          "btn primary",
+          event => shareLink(
+            "우리 둘의 연애 불빛",
+            "우리 궁합 나왔어! 눌러서 같이 보자.",
+            pairUrl(code, friendCode),
+            event.currentTarget
+          )
+        )
+      );
+    }
+
+    const shareMine = button(
+      "내 결과 공유하기",
+      paired ? "btn outline" : "btn primary",
+      event => shareLink(
+        "나의 연애 불빛 찾기",
+        resultShareText(code),
+        resultUrl(code),
+        event.currentTarget
+      )
+    );
+
+    const inviteFriend = button(
+      paired ? "다른 친구랑 궁합 보기" : "친구랑 궁합 보기",
+      paired && !sendBack ? "btn primary" : "btn secondary",
+      event => shareLink(
+        "우리 둘, 연애하면 잘 맞을까?",
+        `나는 ${resultName(code)} 유형이래. 너도 해 보고 우리 궁합을 확인해 봐!`,
+        inviteUrl(code),
+        event.currentTarget
+      )
+    );
+
     section.append(
-      button(
-        "내 결과 공유하기",
-        "btn primary",
-        event => shareLink(
-          "나의 연애 불빛 찾기",
-          resultShareText(code),
-          resultUrl(code),
-          event.currentTarget
-        )
-      ),
-      button(
-        "친구랑 궁합 보기",
-        "btn secondary",
-        event => shareLink(
-          "우리 둘, 연애하면 잘 맞을까?",
-          `나는 ${resultName(code)} 유형이래. 너도 해 보고 우리 궁합을 확인해 봐!`,
-          inviteUrl(code),
-          event.currentTarget
-        )
-      ),
+      ...(paired ? [inviteFriend, shareMine] : [shareMine, inviteFriend]),
       renderStoryImage(code),
       copyRow,
       element(
         "p",
         "small muted center",
-        "궁합 링크에는 내 유형만 들어가요. 개별 답변은 포함되지 않아요."
+        sendBack
+          ? "우리 궁합 링크에는 두 사람의 유형만 들어가요. 개별 답변은 포함되지 않아요."
+          : "궁합 링크에는 내 유형만 들어가요. 개별 답변은 포함되지 않아요."
       )
     );
 
@@ -2042,6 +2081,7 @@
     const incoming = url.searchParams.get("with");
 
     friendCode = validCode(incoming) ? incoming : null;
+    pairSeen = url.searchParams.get("seen") === "1";
 
     const matched = /^#r=([12]{3,4})$/.exec(url.hash);
 
