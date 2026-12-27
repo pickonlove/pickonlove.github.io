@@ -843,7 +843,7 @@
 
     const screen = makeScreen();
 
-    document.title = "나의 연애 불빛 찾기 | 픽온러브";
+    document.title = "연애 성향 테스트: 나의 연애 불빛 찾기 | 픽온러브";
 
     if (validCode(friendCode)) {
       const invitation = element("div", "notice");
