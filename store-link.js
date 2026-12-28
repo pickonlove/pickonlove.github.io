@@ -1,6 +1,6 @@
 // 앱스토어 링크에 어느 채널에서 왔는지(인스타·스레드 등 이름만) 붙임. 애플이 채널별 설치 '합계'를 세는 데만 쓰고, 여기에는 아무것도 저장하지 않음.
 (function (root) {
-  var PREFIX = [["ig", "insta"], ["threads", "threads"], ["yt", "youtube"], ["tistory", "tistory"]];
+  var PREFIX = [["ig", "insta"], ["threads", "threads"], ["yt", "youtube"], ["tistory", "tistory"], ["pickle", "pickle"]];
 
   // 정해 둔 이름만 씀. 모르는 값이면 빈 글자(쪽에 적힌 이름을 그대로 둠)
   function channel(search) {

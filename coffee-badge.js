@@ -19,6 +19,12 @@
   }
 
   if (typeof module !== "undefined") { module.exports = badge; return; }
+  // 안드로이드 폰에서는 안드로이드 단추를 먼저, 진하게 보여 줌
+  if (/android/i.test(navigator.userAgent)) document.querySelectorAll('a.btn.line[href="app.html"]').forEach(function (a) {
+    var i = a.previousElementSibling;
+    if (!i || i.href.indexOf("https://apps.apple.com/") !== 0) return;
+    a.classList.remove("line"); i.classList.add("line"); i.before(a, " ");
+  });
   fetch("coffee-stats.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
     var b = badge(s, Date.now()), box = document.getElementById("now");
     if (!b || !box) return;
