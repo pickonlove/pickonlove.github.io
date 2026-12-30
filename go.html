@@ -196,7 +196,7 @@ if(released){
 }
 // 원본과 동일하게 허용된 유입 경로만 남기고 개인 자료는 저장하지 않습니다.
 const values=new URLSearchParams(location.search).getAll("utm_source");
-const allowed=["ig_bio","ig_story","yt_shorts","yt_desc","tistory","pickle_talk"];
+const allowed=["ig_bio","ig_story","yt_shorts","yt_desc","tistory","pickle_talk","lounge"];
 const source=values.length===1&&allowed.includes(values[0])?values[0]:"direct";
 for(const a of [apple,join,play]){
   const url=new URL(a.href);
